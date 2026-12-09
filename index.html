@@ -75,7 +75,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .results{display:flex;flex-direction:column;gap:16px;scroll-margin-top:96px}
 .profile{padding:22px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:20px}
 .p-head-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.av-frame{width:72px;height:72px;border-radius:18px;border:1.5px solid rgba(255,213,107,.55);background:rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
+.av-frame{width:76px;height:76px;border-radius:18px;border:1.5px solid rgba(255,213,107,.55);background:rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
 .av-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .pinfo{min-width:0;flex:1}
 .lvl{display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px}
@@ -87,6 +87,10 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .uid-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
 .uid-line b{font-family:var(--mono);color:#fff;font-size:1rem;letter-spacing:0}
 .mini-copy{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:16px}
+.activity-box{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);display:grid;grid-template-columns:1fr;gap:8px}
+.act-item{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.78rem}
+.act-item span{color:var(--mut)}
+.act-item b{font-family:var(--mono);color:#fff;text-align:right;font-size:.76rem}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{padding:14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);display:flex;flex-direction:column;gap:8px;min-width:0}
 .stat small{font-size:.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
@@ -100,9 +104,6 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .banner-meta{position:relative;z-index:1}
 .banner-meta small{display:block;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
 .banner-meta b{font-family:var(--mono);font-size:.95rem}
-.mode-tabs{display:flex;gap:8px;margin-bottom:12px}
-.mode-tab{flex:1;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font-size:.72rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;cursor:pointer}
-.mode-tab.active{background:#fff;color:#000;border-color:#fff}
 .prog-wrap{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 12px}
 .prog-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .4s ease}
 .cards{display:grid;grid-template-columns:1fr;gap:16px}
@@ -118,19 +119,22 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .v{font-family:var(--mono);font-size:.95rem;font-weight:600;text-align:right;word-break:break-word;min-width:0}
 .armory,.explorer,.share-card-box{padding:20px}
 .sec-h{margin-bottom:16px}
-.gear{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
-.gear-box{padding:14px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--stroke-soft);min-width:0}
-.gear-box>b{display:block;font-size:.8rem;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.gear{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+.gear-box{padding:16px;border-radius:18px;background:rgba(0,0,0,.32);border:1px solid var(--stroke-soft);min-width:0}
+.gear-box>b{display:block;font-size:.84rem;margin-bottom:12px;color:#ffd56b}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.item-card{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-height:116px;justify-content:center}
+.item-card img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:rgba(0,0,0,.35);padding:4px}
+.item-card b{font-family:var(--mono);font-size:.74rem;color:#fff;word-break:break-word}
+.item-card small{font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
+.skill-chips{display:flex;flex-wrap:wrap;gap:6px}
 .gchip,.empty{font-family:var(--mono);font-size:.72rem;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px}
-.gchip img{width:18px;height:18px;object-fit:contain;border-radius:4px}
 .empty{color:var(--dim);border-style:dashed}
 .fids{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.fid{padding:12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--stroke-soft);min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
-.fid-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.fid small{display:block;font-size:.62rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim)}
-.fid img{width:28px;height:28px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.05);padding:2px}
-.fid b{font-family:var(--mono);font-size:.85rem;word-break:break-word}
+.fid{padding:12px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--stroke-soft);min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.fid small{display:block;font-size:.64rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim)}
+.fid img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.05);padding:4px}
+.fid b{font-family:var(--mono);font-size:.82rem;word-break:break-word}
 .explorer{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .explorer>svg{font-size:30px}
 .dl-title{font-size:1.1rem}
@@ -168,7 +172,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .anim-off,body.tab-off *{animation-play-state:paused!important}
 @media(max-width:767px){.glass{background:rgba(24,24,24,.78);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.fids{grid-template-columns:repeat(4,1fr)}.gear{grid-template-columns:repeat(3,1fr)}.search-form{flex-direction:row}.go-btn{padding:0 36px}.input-wrap{flex:1}}
-@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(4,1fr);max-width:none;margin-left:-210px;margin-right:-210px}.profile{flex-direction:row;justify-content:space-between;align-items:center}.stats{width:360px}.explorer{flex-direction:row;align-items:center;flex-wrap:wrap}.explorer>div:not(.dl-meta){flex:1}.fids{grid-template-columns:repeat(7,1fr)}}
+@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(4,1fr);max-width:none;margin-left:-210px;margin-right:-210px}.profile{flex-direction:row;justify-content:space-between;align-items:flex-start}.stats{width:360px}.explorer{flex-direction:row;align-items:center;flex-wrap:wrap}.explorer>div:not(.dl-meta){flex:1}.fids{grid-template-columns:repeat(7,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -194,7 +198,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
       <div class="av-frame" id="avatar-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
       <div>
         <span class="lvl" id="level-badge">LV. 0</span>
-        <div style="margin-top:6px;font-size:.72rem;color:var(--mut)" id="account-age-label">Live Player Report</div>
+        <div style="margin-top:6px;font-size:.76rem;color:#ffd56b;font-weight:700" id="account-age-label">Account Age: -</div>
       </div>
     </div>
     <h2 class="pname" id="player-name">-</h2>
@@ -202,10 +206,15 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
       <span class="pill"><span id="region-flag">🌐</span> <span id="region-name">GLOBAL</span></span>
       <span class="pill prime hidden" id="prime-pill"></span>
       <span class="pill verified hidden" id="vbadge-pill">Verified</span>
+      <span class="pill hidden" id="valuation-pill"></span>
     </div>
     <div class="uid-line">UID <b id="player-uid">-</b>
       <button class="mini-copy" onclick="copyUid()" aria-label="Copy UID" title="Copy UID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
       <button class="mini-copy" onclick="sharePlayerLink()" aria-label="Share Link" title="Share Player Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+    </div>
+    <div class="activity-box">
+      <div class="act-item"><span>Account Created</span><b id="player-created">-</b></div>
+      <div class="act-item"><span>Last Login</span><b id="player-last-login">-</b></div>
     </div>
   </div>
   <div class="stats">
@@ -267,25 +276,25 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 <div class="armory glass">
   <h3 class="sec-h">Armory, Wardrobe & Fashion IDs</h3>
   <div class="gear">
-    <div class="gear-box"><b>Weapons</b><div class="chips" id="weapons-chips"></div></div>
-    <div class="gear-box"><b>Outfits</b><div class="chips" id="outfits-chips"></div></div>
-    <div class="gear-box"><b>Skills</b><div class="chips" id="skills-chips"></div></div>
+    <div class="gear-box"><b>Equipped Weapons</b><div class="item-grid" id="weapons-chips"></div></div>
+    <div class="gear-box"><b>Equipped Outfits</b><div class="item-grid" id="outfits-chips"></div></div>
+    <div class="gear-box"><b>Equipped Skills</b><div class="skill-chips" id="skills-chips"></div></div>
   </div>
   <div class="fids">
-    <div class="fid"><div class="fid-top"><small>Avatar</small><img alt="" onerror="this.style.display='none'" id="img-avatar"></div><b id="fid-avatar">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Banner</small><img alt="" onerror="this.style.display='none'" id="img-banner"></div><b id="fid-banner">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Booyah Pass</small></div><b id="fid-bpid">-</b></div>
-    <div class="fid"><div class="fid-top"><small>BP Badges</small></div><b id="fid-bpbadges">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Pin</small></div><b id="fid-pin">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Badge</small></div><b id="fid-badge">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Head</small><img alt="" onerror="this.style.display='none'" id="img-head"></div><b id="fid-head">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Mask</small><img alt="" onerror="this.style.display='none'" id="img-mask"></div><b id="fid-mask">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Face Paint</small><img alt="" onerror="this.style.display='none'" id="img-facepaint"></div><b id="fid-facepaint">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Top</small><img alt="" onerror="this.style.display='none'" id="img-top"></div><b id="fid-top">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Bottom</small><img alt="" onerror="this.style.display='none'" id="img-bottom"></div><b id="fid-bottom">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Shoe</small><img alt="" onerror="this.style.display='none'" id="img-shoe"></div><b id="fid-shoe">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Animation</small></div><b id="fid-animation">-</b></div>
-    <div class="fid"><div class="fid-top"><small>Transform</small></div><b id="fid-transform">-</b></div>
+    <div class="fid"><small>Avatar</small><img alt="" onerror="this.style.display='none'" id="img-avatar"><b id="fid-avatar">-</b></div>
+    <div class="fid"><small>Banner</small><img alt="" onerror="this.style.display='none'" id="img-banner"><b id="fid-banner">-</b></div>
+    <div class="fid"><small>Booyah Pass</small><b id="fid-bpid">-</b></div>
+    <div class="fid"><small>BP Badges</small><b id="fid-bpbadges">-</b></div>
+    <div class="fid"><small>Pin</small><b id="fid-pin">-</b></div>
+    <div class="fid"><small>Badge</small><b id="fid-badge">-</b></div>
+    <div class="fid"><small>Head</small><img alt="" onerror="this.style.display='none'" id="img-head"><b id="fid-head">-</b></div>
+    <div class="fid"><small>Mask</small><img alt="" onerror="this.style.display='none'" id="img-mask"><b id="fid-mask">-</b></div>
+    <div class="fid"><small>Face Paint</small><img alt="" onerror="this.style.display='none'" id="img-facepaint"><b id="fid-facepaint">-</b></div>
+    <div class="fid"><small>Top</small><img alt="" onerror="this.style.display='none'" id="img-top"><b id="fid-top">-</b></div>
+    <div class="fid"><small>Bottom</small><img alt="" onerror="this.style.display='none'" id="img-bottom"><b id="fid-bottom">-</b></div>
+    <div class="fid"><small>Shoe</small><img alt="" onerror="this.style.display='none'" id="img-shoe"><b id="fid-shoe">-</b></div>
+    <div class="fid"><small>Animation</small><b id="fid-animation">-</b></div>
+    <div class="fid"><small>Transform</small><b id="fid-transform">-</b></div>
   </div>
 </div>
 
@@ -309,12 +318,64 @@ const FF_ICON_CDN = "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG";
 let currentPlayerData = null, allFields = {};
 const $ = id => document.getElementById(id);
 const safeText = (id, t) => { const e = $(id); if (e) e.textContent = t; };
-const has = v => v !== undefined && v !== null && v !== "";
-const num = v => has(v) ? Number(v).toLocaleString() : "-";
+const has = v => v !== undefined && v !== null && v !== "" && String(v).toLowerCase() !== "none";
+const num = v => has(v) && !isNaN(Number(v)) ? Number(v).toLocaleString() : "-";
 
 function ffItemImgUrl(id){
   if(!has(id) || String(id) === "0" || String(id) === "-") return "";
   return `${FF_ICON_CDN}/${encodeURIComponent(String(id).trim())}.png`;
+}
+
+function getAllFieldsMap(data, p){
+  const map = {};
+  const rawArr = p.all_fields || data.all_fields;
+  if(Array.isArray(rawArr)){
+    rawArr.forEach(item => {
+      if(item && item.key !== undefined) map[item.key] = item.value;
+    });
+  } else if(rawArr && typeof rawArr === "object"){
+    Object.assign(map, rawArr);
+  }
+  const extraObj = p.full_properties || data.raw || p.raw;
+  if(extraObj && typeof extraObj === "object" && !Array.isArray(extraObj)){
+    Object.keys(extraObj).forEach(k => {
+      if(k !== "raw_data" && map[k] === undefined) map[k] = extraObj[k];
+    });
+  }
+  return map;
+}
+
+function parseDateValue(val){
+  if(!has(val)) return null;
+  if(typeof val === "number" || /^\d+$/.test(String(val).trim())){
+    const n = Number(String(val).trim());
+    if(!n) return null;
+    return new Date(n > 1e12 ? n : n * 1000);
+  }
+  const d = new Date(String(val).trim());
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function formatDateTime(val){
+  const d = parseDateValue(val);
+  if(!d) return has(val) ? String(val) : "-";
+  return d.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+}
+
+function formatAccountAge(createdVal){
+  const d = parseDateValue(createdVal);
+  if(!d) return "";
+  const diffMs = Date.now() - d.getTime();
+  if(diffMs <= 0) return "New Account";
+  const totalDays = Math.floor(diffMs / 86400000);
+  const years = Math.floor(totalDays / 365);
+  const months = Math.floor((totalDays % 365) / 30);
+  const days = (totalDays % 365) % 30;
+  const parts = [];
+  if(years > 0) parts.push(`${years}y`);
+  if(months > 0) parts.push(`${months}m`);
+  parts.push(`${days}d`);
+  return `Age: ${parts.join(" ")} (${totalDays.toLocaleString()}d)`;
 }
 
 let toastTimer;
@@ -394,35 +455,44 @@ async function executeAudit(uid){
 
 function renderFullProfile(data){
   const p = data.player || data;
-  allFields = p.all_fields || p.full_properties || {};
-  const name = p.name || p.nickname || "Unknown Player";
-  safeText("level-badge", "LV. " + (has(p.level) ? p.level : 0));
+  allFields = getAllFieldsMap(data, p);
+  const name = p.name || p.nickname || data.name || "Unknown Player";
+  safeText("level-badge", "LV. " + (has(p.level) ? p.level : (has(data.level) ? data.level : 0)));
   safeText("player-name", name);
   { const n = $("player-name"), L = Array.from(name).length; n.classList.toggle("long", L > 14 && L <= 22); n.classList.toggle("xlong", L > 22); }
-  safeText("player-uid", p.uid || "N/A");
-  safeText("region-flag", p.region_flag || "🌐");
-  safeText("region-name", String(p.region_name || p.region || "GLOBAL").toUpperCase());
+  safeText("player-uid", p.uid || data.uid || "N/A");
+  safeText("region-flag", p.region_flag || data.region_flag || "🌐");
+  safeText("region-name", String(p.region_name || p.region || data.region_name || data.region || "GLOBAL").toUpperCase());
 
+  const primeLv = p.prime_level || data.prime_level;
   const prime = $("prime-pill");
-  if(p.prime_level > 0){ prime.classList.remove("hidden"); prime.textContent = "Prime Lv. " + p.prime_level; } else prime.classList.add("hidden");
-  $("vbadge-pill").classList.toggle("hidden", !(p.celebrity_status || p.is_celebrity));
+  if(has(primeLv) && Number(primeLv) > 0){ prime.classList.remove("hidden"); prime.textContent = "Prime Lv. " + primeLv; } else prime.classList.add("hidden");
+  $("vbadge-pill").classList.toggle("hidden", !(p.celebrity_status || p.is_celebrity || data.celebrity_status));
 
-  const createdRaw = p.create_time || p.created_at || allFields.createTime || allFields.create_time || allFields.account_create_time;
-  if(createdRaw && !isNaN(Number(createdRaw))){
-    const ts = Number(createdRaw) > 1e12 ? Number(createdRaw) : Number(createdRaw) * 1000;
-    const days = Math.max(1, Math.floor((Date.now() - ts) / 86400000));
-    const yrs = (days / 365).toFixed(1);
-    safeText("account-age-label", `${yrs} Years Old (${days.toLocaleString()} days)`);
+  const valObj = data.valuation || p.valuation;
+  const valPill = $("valuation-pill");
+  if(valObj && (valObj.bdt || valObj.usd)){
+    valPill.classList.remove("hidden");
+    valPill.textContent = `Est. Value: ${valObj.bdt || valObj.usd}`;
   } else {
-    safeText("account-age-label", "Live Player Report");
+    valPill.classList.add("hidden");
   }
 
-  safeText("player-likes", has(p.likes) ? num(p.likes) : "0");
-  safeText("player-exp", has(p.exp) ? num(p.exp) : "0");
-  safeText("player-signature", p.signature || p.bio || "No signature set");
+  const createdRaw = p.created_at || data.created_at || p.create_time || allFields.created_at || allFields.createTime;
+  const loginRaw = p.last_login || data.last_login || allFields.last_login || allFields.lastLoginAt;
+  safeText("player-created", formatDateTime(createdRaw));
+  safeText("player-last-login", formatDateTime(loginRaw));
+  safeText("account-age-label", formatAccountAge(createdRaw) || "Live Player Report");
 
-  const eq = p.equipment || {};
-  const avUrl = ffItemImgUrl(eq.avatar_id || p.avatar_id);
+  const likesVal = has(p.likes) ? p.likes : data.likes;
+  const expVal = has(p.exp) ? p.exp : data.exp;
+  safeText("player-likes", has(likesVal) ? num(likesVal) : "0");
+  safeText("player-exp", has(expVal) ? num(expVal) : "0");
+  safeText("player-signature", p.signature || data.signature || p.bio || "No signature set");
+
+  const eq = p.equipment || data.equipment || {};
+  const avId = eq.avatar_id || p.avatar_id || data.avatar_id || allFields.equipped_avatar_id;
+  const avUrl = ffItemImgUrl(avId);
   const avBox = $("avatar-box");
   if(avUrl){
     avBox.innerHTML = `<img src="${avUrl}" alt="Avatar" onerror="this.parentElement.innerHTML='<svg viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.8\\'><circle cx=\\'12\\' cy=\\'8\\' r=\\'4\\'/><path d=\\'M4 20c0-4 3.6-7 8-7s8 3 8 7\\'/></svg>'">`;
@@ -430,8 +500,8 @@ function renderFullProfile(data){
     avBox.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
   }
 
-  const bannerId = eq.banner_id || p.banner_id || "-";
-  safeText("banner-id-label", bannerId);
+  const bannerId = eq.banner_id || p.banner_id || data.banner_id || "-";
+  safeText("banner-id-label", has(bannerId) ? bannerId : "-");
   const bannerBox = $("banner-box");
   bannerBox.querySelectorAll("img").forEach(el => el.remove());
   const bannerUrl = ffItemImgUrl(bannerId);
@@ -443,74 +513,94 @@ function renderFullProfile(data){
     bannerBox.prepend(bImg);
   }
 
-  const br = p.battle_royale || {};
-  const brPts = Number(br.points || 0);
-  safeText("br-tier-name", br.tier || p.br_rank || "Unranked");
-  safeText("br-points", has(br.points) ? num(br.points) + " pts" : "0 pts");
+  const br = p.battle_royale || data.battle_royale || {};
+  const brPts = Number(br.points ?? p.br_rank_point ?? data.br_rank_point ?? 0);
+  safeText("br-tier-name", br.tier || p.br_rank || data.br_rank || "Unranked");
+  safeText("br-points", num(brPts) + " pts");
   safeText("br-current-rank", br.current_rank || br.tier || "-");
-  safeText("br-max-rank", br.max_rank || "-");
+  safeText("br-max-rank", has(br.max_rank) ? br.max_rank : (has(p.br_max_rank) ? p.br_max_rank : "-"));
   safeText("br-show-status", br.show_rank ? "Public" : "Private");
   const brProg = Math.min(100, Math.max(4, (brPts % 500) / 5));
   if($("br-prog")) $("br-prog").style.width = brProg + "%";
 
-  const cs = p.clash_squad || {};
-  const csPts = Number(cs.points || 0);
-  safeText("cs-tier-name", cs.tier || p.cs_rank || "Unranked");
+  const cs = p.clash_squad || data.clash_squad || {};
+  const csPts = Number(cs.points ?? p.cs_points ?? data.cs_points ?? 0);
+  safeText("cs-tier-name", cs.tier || p.cs_rank || data.cs_rank || "Unranked");
   safeText("cs-points", has(cs.points) ? num(cs.points) + " Stars" : "0 Stars");
   safeText("cs-current-rank", cs.current_rank || cs.tier || "-");
-  safeText("cs-max-rank", cs.max_rank || "-");
+  safeText("cs-max-rank", has(cs.max_rank) ? cs.max_rank : (has(p.cs_max_rank) ? p.cs_max_rank : "-"));
   safeText("cs-peak-points", has(cs.peak_points) ? num(cs.peak_points) + " pts" : "-");
   safeText("cs-show-status", cs.show_rank ? "Public" : "Private");
   const csProg = Math.min(100, Math.max(4, (csPts % 50) * 2));
   if($("cs-prog")) $("cs-prog").style.width = csProg + "%";
 
-  safeText("meta-season-id", has(p.season_id) ? "Season #" + p.season_id : "-");
-  safeText("meta-account-type", has(p.account_type) ? "Type " + p.account_type : "Standard");
-  const cr = p.credit_score || p.honor_score; safeText("meta-credit-score", cr ? cr + " / 100" : "100 / 100");
-  safeText("meta-release-version", p.release_version || p.most_recent_ob || "Latest");
-  safeText("meta-gender", p.gender === 1 ? "Male" : p.gender === 2 ? "Female" : (p.gender || "Not specified"));
-  safeText("meta-language", p.language || "English");
-  safeText("meta-mode-prefer", p.mode_prefer || "All modes");
-  safeText("meta-time-active", p.time_active || "Flexible");
+  const seasonVal = p.season_id ?? data.season_id;
+  const accTypeVal = p.account_type ?? data.account_type;
+  const cr = p.credit_score || p.honor_score || data.credit_score || data.honor_score;
+  const relVer = p.release_version || data.release_version || p.most_recent_ob || data.most_recent_ob;
+  const genVal = p.gender ?? data.gender;
+  safeText("meta-season-id", has(seasonVal) ? "Season #" + seasonVal : "-");
+  safeText("meta-account-type", has(accTypeVal) ? "Type " + accTypeVal : "Standard");
+  safeText("meta-credit-score", has(cr) ? cr + " / 100" : "100 / 100");
+  safeText("meta-release-version", has(relVer) ? relVer : "Latest");
+  safeText("meta-gender", genVal === 1 ? "Male" : genVal === 2 ? "Female" : (has(genVal) ? genVal : "Not specified"));
+  safeText("meta-language", has(p.language || data.language) ? (p.language || data.language) : "English");
+  safeText("meta-mode-prefer", has(p.mode_prefer || data.mode_prefer) ? (p.mode_prefer || data.mode_prefer) : "All modes");
+  safeText("meta-time-active", has(p.time_active || data.time_active) ? (p.time_active || data.time_active) : "Flexible");
 
-  const pet = p.pet || {};
-  if(pet.id || pet.name){
-    safeText("pet-name", pet.name || "Unnamed Pet"); safeText("pet-id", pet.id || "-");
+  const pet = p.pet || data.pet || {};
+  if(pet && (has(pet.id) || has(pet.name))){
+    safeText("pet-name", pet.name || "Unnamed Pet"); safeText("pet-id", has(pet.id) ? pet.id : "-");
     safeText("pet-level", has(pet.level) ? "Lv. " + pet.level : "-"); safeText("pet-exp", has(pet.exp) ? num(pet.exp) : "-");
-    safeText("pet-skin-id", pet.skin_id || "-"); safeText("pet-skill-id", pet.skill_id || "-");
-    safeText("pet-is-selected", pet.is_selected ? "Active" : "Inactive"); safeText("pet-status-label", "Active companion");
+    safeText("pet-skin-id", has(pet.skin_id) ? pet.skin_id : "-"); safeText("pet-skill-id", has(pet.skill_id) ? pet.skill_id : "-");
+    safeText("pet-is-selected", pet.is_selected ? "Active" : "Inactive");
   } else {
     safeText("pet-name", "No Active Pet");
     ["pet-id","pet-level","pet-exp","pet-skin-id","pet-skill-id"].forEach(i => safeText(i, "-"));
-    safeText("pet-is-selected", "None"); safeText("pet-status-label", "None equipped");
+    safeText("pet-is-selected", "None");
   }
 
-  const g = p.guild || {};
-  if(g.name || g.id){
-    safeText("guild-name", g.name || "Unnamed Guild"); safeText("guild-id", g.id || "-");
+  const g = p.guild || data.guild || {};
+  if(g && (has(g.name) || has(g.id))){
+    safeText("guild-name", has(g.name) ? g.name : "Unnamed Guild"); safeText("guild-id", has(g.id) ? g.id : "-");
     safeText("guild-level", has(g.level) ? "Level " + g.level : "-");
     safeText("guild-members", has(g.member_count) && has(g.capacity) ? `${g.member_count} / ${g.capacity}` : "-");
-    safeText("guild-owner-id", g.owner_id || g.leader_uid || "-"); safeText("guild-status-label", "Official member");
-    safeText("leader-name", g.leader_name || "No leader info"); safeText("leader-uid", g.leader_uid || "-");
+    safeText("guild-owner-id", has(g.owner_id || g.leader_uid) ? (g.owner_id || g.leader_uid) : "-");
+    safeText("leader-name", has(g.leader_name) ? g.leader_name : "No leader info"); safeText("leader-uid", has(g.leader_uid) ? g.leader_uid : "-");
     safeText("leader-level", has(g.leader_level) ? "Lv. " + g.leader_level : "-");
     safeText("leader-likes", has(g.leader_likes) ? num(g.leader_likes) : "-");
-    safeText("leader-region", g.leader_region || "-");
-    safeText("leader-br", g.leader_br_points ? g.leader_br_points + " pts" : (g.leader_br_rank || "-"));
-    safeText("leader-cs", g.leader_cs_points ? g.leader_cs_points + " pts" : (g.leader_cs_rank || "-"));
-    safeText("leader-created", g.leader_created_at || "-"); safeText("leader-login", g.leader_last_login || "-");
+    safeText("leader-region", has(g.leader_region) ? g.leader_region : "-");
+    safeText("leader-br", has(g.leader_br_points) ? g.leader_br_points + " pts" : (has(g.leader_br_rank) ? g.leader_br_rank : "-"));
+    safeText("leader-cs", has(g.leader_cs_points) ? g.leader_cs_points + " pts" : (has(g.leader_cs_rank) ? g.leader_cs_rank : "-"));
+    safeText("leader-created", formatDateTime(g.leader_created_at)); safeText("leader-login", formatDateTime(g.leader_last_login));
   } else {
-    safeText("guild-name", "No Guild (Solo)"); safeText("guild-status-label", "Unaffiliated");
+    safeText("guild-name", "No Guild (Solo)");
     ["guild-id","guild-level","guild-members","guild-owner-id","leader-uid","leader-level","leader-likes","leader-region","leader-br","leader-cs","leader-created","leader-login"].forEach(i => safeText(i, "-"));
     safeText("leader-name", "No leader info");
   }
 
-  renderChips("weapons-chips", eq.weapons, "Weapon");
-  renderChips("outfits-chips", eq.outfits, "Outfit");
-  renderChips("skills-chips", eq.skills, "Skill");
+  let outfitsList = eq.outfits;
+  if(!Array.isArray(outfitsList) && has(p.equipped_outfit)){
+    try{ outfitsList = JSON.parse(p.equipped_outfit); }catch(e){}
+  }
+  let weaponsList = eq.weapons;
+  if(!Array.isArray(weaponsList) && has(p.equipped_weapon)){
+    try{ weaponsList = JSON.parse(p.equipped_weapon); }catch(e){}
+  }
+  let skillsList = eq.skills;
+  if(!Array.isArray(skillsList) && has(p.equipped_skills)){
+    try{ skillsList = JSON.parse(p.equipped_skills); }catch(e){}
+  }
+
+  renderLargeItemGrid("weapons-chips", weaponsList, "Weapon");
+  renderLargeItemGrid("outfits-chips", outfitsList, "Outfit");
+  renderSkillChips("skills-chips", skillsList, "Skill");
+
   const fm = {avatar:"avatar_id",banner:"banner_id",bpid:"bp_id",bpbadges:"bp_badges",pin:"pin_id",badge:"badge_id",head:"head_id",mask:"mask_id",facepaint:"face_paint_id",top:"top_id",bottom:"bottom_id",shoe:"shoe_id",animation:"animation_id",transform:"transform_animation_id"};
   Object.keys(fm).forEach(k => {
-    const val = eq[fm[k]] || "-";
-    safeText("fid-" + k, val);
+    const val = eq[fm[k]];
+    const showVal = has(val) ? val : "-";
+    safeText("fid-" + k, showVal);
     const imgEl = $("img-" + k);
     if(imgEl){
       const u = ffItemImgUrl(val);
@@ -526,23 +616,48 @@ function renderFullProfile(data){
   requestAnimationFrame(() => $("results").scrollIntoView({behavior:"smooth", block:"start", inline:"nearest"}));
 }
 
-function renderChips(id, list, prefix){
+function renderLargeItemGrid(id, list, prefix){
   const box = $(id); box.innerHTML = "";
   if(Array.isArray(list) && list.length){
     list.forEach(x => {
-      const s = document.createElement("span");
-      s.className = "gchip";
+      if(!has(x)) return;
+      const card = document.createElement("div");
+      card.className = "item-card";
       const u = ffItemImgUrl(x);
       if(u){
         const im = document.createElement("img");
-        im.src = u; im.alt = ""; im.onerror = () => im.remove();
-        s.appendChild(im);
+        im.src = u; im.alt = `${prefix} ${x}`; im.onerror = () => im.remove();
+        card.appendChild(im);
       }
-      const tx = document.createElement("span");
-      tx.textContent = `${prefix} #${x}`;
-      s.appendChild(tx);
+      const sm = document.createElement("small");
+      sm.textContent = prefix;
+      const b = document.createElement("b");
+      b.textContent = `#${x}`;
+      card.appendChild(sm);
+      card.appendChild(b);
+      box.appendChild(card);
+    });
+    if(!box.children.length){
+      const s = document.createElement("span"); s.className = "empty"; s.textContent = "Nothing recorded"; box.appendChild(s);
+    }
+  } else {
+    const s = document.createElement("span"); s.className = "empty"; s.textContent = "Nothing recorded"; box.appendChild(s);
+  }
+}
+
+function renderSkillChips(id, list, prefix){
+  const box = $(id); box.innerHTML = "";
+  if(Array.isArray(list) && list.length){
+    list.forEach(x => {
+      if(!has(x)) return;
+      const s = document.createElement("span");
+      s.className = "gchip";
+      s.textContent = `${prefix} #${x}`;
       box.appendChild(s);
     });
+    if(!box.children.length){
+      const s = document.createElement("span"); s.className = "empty"; s.textContent = "Nothing recorded"; box.appendChild(s);
+    }
   } else {
     const s = document.createElement("span"); s.className = "empty"; s.textContent = "Nothing recorded"; box.appendChild(s);
   }
@@ -560,6 +675,7 @@ window.downloadProfileCard = () => {
   const csTier = $("cs-tier-name").textContent || "-";
   const csPts = $("cs-points").textContent || "-";
   const guild = $("guild-name").textContent || "-";
+  const ageTxt = $("account-age-label").textContent || "";
 
   const canvas = document.createElement("canvas");
   canvas.width = 900;
@@ -589,12 +705,17 @@ window.downloadProfileCard = () => {
   ctx.font = "900 44px Manrope, sans-serif";
   ctx.fillText(name.slice(0, 24), 48, 162);
 
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = "#ffd56b";
   ctx.fillRect(48, 186, 120, 38);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 20px JetBrains Mono, monospace";
   ctx.fillStyle = "#000000";
+  ctx.font = "800 20px JetBrains Mono, monospace";
   ctx.fillText(lvl, 62, 212);
+
+  if(ageTxt){
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.font = "600 17px JetBrains Mono, monospace";
+    ctx.fillText(ageTxt, 184, 211);
+  }
 
   ctx.fillStyle = "rgba(255,255,255,0.06)";
   ctx.fillRect(48, 252, 260, 110);
