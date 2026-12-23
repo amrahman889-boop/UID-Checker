@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000">
-<title>GRIN - Free Fire UID Inspector</title>
+<title>GRIM - Free Fire UID Inspector</title>
 <meta name="claude:search" content="Grin UID Checker is a Free Fire player lookup page. Enter a numeric UID and tap CHECK INFO to see a player report with rank, guild, pet, armory and downloadable raw fields.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
@@ -76,14 +76,12 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .profile{padding:22px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:18px}
 .pinfo{min-width:0;flex:1}
 
-/* Avatar + Banner side by side without extra black side padding */
 .mv-media-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .av-frame{width:84px;height:84px;border-radius:16px;border:1.5px solid rgba(255,213,107,.55);background:rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
 .av-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .mv-banner-frame{height:84px;width:auto;max-width:calc(100% - 94px);border-radius:16px;border:1px solid var(--line);background:transparent;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto}
 .mv-banner-frame img{height:84px;width:auto;max-width:100%;object-fit:cover;display:block}
 
-/* Larger single-line name + smaller level/icons below */
 .pname{font-size:clamp(1.45rem,6.4vw,2.15rem);font-weight:900;letter-spacing:-.5px;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 8px}
 .mv-sub-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;margin-bottom:10px}
 .lvl{flex:none;display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.72rem;padding:4px 11px;border-radius:999px}
@@ -93,10 +91,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .mv-meta-item b{font-family:var(--mono);color:#fff;font-weight:700}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 .pill{font-size:.72rem;font-weight:700;letter-spacing:.8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
-.pill.prime{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.10);padding:4px 12px 4px 6px}
-.pill.prime.zero{color:var(--mut);border-color:var(--line);background:rgba(255,255,255,.06)}
 .pill.verified{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.08)}
-.prime-badge-svg{width:26px;height:22px;display:block;flex:none}
 .uid-line{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;color:var(--mut);font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
 .mini-copy{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:13px}
 .activity-box{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);display:grid;grid-template-columns:1fr;gap:8px}
@@ -104,7 +99,6 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .act-item span{color:var(--mut)}
 .act-item b{font-family:var(--mono);color:#fff;text-align:right;font-size:.76rem}
 
-/* Bio inside first profile card under dates */
 .first-bio-box{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft)}
 .first-bio-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .first-bio-top span{font-size:.66rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);font-weight:700}
@@ -178,8 +172,8 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .toast.err{border-color:rgba(255,255,255,.7)}
 .anim-off,body.tab-off *{animation-play-state:paused!important}
 @media(max-width:767px){.glass{background:rgba(24,24,24,.78);backdrop-filter:none;-webkit-backdrop-filter:none}}
-@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.gear{grid-template-columns:repeat(3,1fr)}.search-form{flex-direction:row}.go-btn{padding:0 36px}.input-wrap{flex:1}}
-@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(4,1fr);max-width:none;margin-left:-210px;margin-right:-210px}.profile{flex-direction:row;justify-content:space-between;align-items:flex-start}.stats{width:360px}.explorer{flex-direction:row;align-items:center;flex-wrap:wrap}.explorer>div:not(.dl-meta){flex:1}}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.gear{grid-template-columns:repeat(2,1fr)}.search-form{flex-direction:row}.go-btn{padding:0 36px}.input-wrap{flex:1}}
+@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}.gear{grid-template-columns:repeat(4,1fr)}.features{grid-template-columns:repeat(4,1fr);max-width:none;margin-left:-210px;margin-right:-210px}.profile{flex-direction:row;justify-content:space-between;align-items:flex-start}.stats{width:360px}.explorer{flex-direction:row;align-items:center;flex-wrap:wrap}.explorer>div:not(.dl-meta){flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -222,7 +216,6 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 
     <div class="pills">
       <span class="pill" id="account-age-pill">Account Age: -</span>
-      <span class="pill prime" id="prime-pill"><span id="prime-icon"></span><span id="prime-label">Prime 0</span></span>
       <span class="pill verified hidden" id="vbadge-pill">Verified</span>
       <span class="pill hidden" id="valuation-pill"></span>
     </div>
@@ -292,7 +285,8 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 <div class="armory glass">
   <h3 class="sec-h">Armory, Wardrobe & Fashion IDs</h3>
   <div class="gear">
-    <div class="gear-box"><b>Equipped Animation</b><div class="item-grid" id="weapons-chips"></div></div>
+    <div class="gear-box"><b>Equipped Weapons</b><div class="item-grid" id="weapons-chips"></div></div>
+    <div class="gear-box"><b>Equipped Animations</b><div class="item-grid" id="animations-chips"></div></div>
     <div class="gear-box"><b>Equipped Outfits</b><div class="item-grid" id="outfits-chips"></div></div>
     <div class="gear-box"><b>Equipped Skills</b><div class="skill-chips" id="skills-chips"></div></div>
   </div>
@@ -316,7 +310,6 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 const API_BASE = "https://auraffxserverinfocheckerapi.onrender.com";
 const FF_ICON_CDN = "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG";
 
-// Optional local fallback names for known/seen IDs (API does not return item names)
 const KNOWN_SKILLS = {
   "706": "Skill 706",
   "306": "Skill 306",
@@ -326,6 +319,9 @@ const KNOWN_SKILLS = {
 const KNOWN_ITEMS = {
   "902000242": "Avatar 902000242",
   "901052003": "Banner 901052003",
+  "907194205": "Weapon 907194205",
+  "912046001": "Animation 912046001",
+  "914053001": "Animation 914053001",
   "912052002": "Animation 912052002",
   "205000059": "Shoes 205000059",
   "203043040": "Top 203043040",
@@ -346,27 +342,9 @@ function ffItemImgUrl(id){
   return `${FF_ICON_CDN}/${encodeURIComponent(String(id).trim())}.png`;
 }
 
-function primeBadgeSvg(lv){
-  const n = Math.max(0, Math.min(8, Number(lv) || 0));
-  if(n === 0){
-    return `<svg class="prime-badge-svg" viewBox="0 0 36 32" fill="none"><path d="M18 3L24 10L33 6L28 24L18 30L8 24L3 6L12 10L18 3Z" fill="#2a2a30" stroke="#7a7a85" stroke-width="2"/><text x="18" y="21" text-anchor="middle" fill="#b8b8c2" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13">0</text></svg>`;
-  }
-  const wings = n >= 5 ? `<path d="M3 11L10 15L6 22L2 16Z" fill="#ff7a1a"/><path d="M33 11L26 15L30 22L34 16Z" fill="#ff7a1a"/>` : "";
-  const crown = n >= 7 ? `<path d="M12 5L15 2L18 5L21 2L24 5" stroke="#fff3b0" stroke-width="1.6" stroke-linecap="round"/>` : "";
-  return `<svg class="prime-badge-svg" viewBox="0 0 36 32" fill="none"><defs><linearGradient id="pg${n}" x1="0" y1="0" x2="36" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff0a8"/><stop offset="50%" stop-color="#ffaa2b"/><stop offset="100%" stop-color="#9e3b08"/></linearGradient></defs>${wings}${crown}<path d="M18 3L24.5 10.5L33 6.5L28.5 24.5L18 30.5L7.5 24.5L3 6.5L11.5 10.5L18 3Z" fill="url(#pg${n})" stroke="#ffe599" stroke-width="1.5"/><text x="18" y="21.5" text-anchor="middle" fill="#170b02" font-family="JetBrains Mono,monospace" font-weight="900" font-size="13">${n}</text></svg>`;
-}
-
-function extractPrimeLevel(data, p, map){
-  const keys = ["prime_level","primeLevel","prime","prime_lv","vip_level","diamond_level","credit_score_level"];
-  for(const k of keys){
-    for(const src of [p, data, map]){
-      if(src && has(src[k]) && !isNaN(Number(src[k]))){
-        const v = Number(src[k]);
-        if(v >= 0 && v <= 8) return v;
-      }
-    }
-  }
-  return 0;
+function isWeaponSkinId(id){
+  const n = Number(String(id).trim());
+  return !isNaN(n) && n >= 907000000 && n < 909000000;
 }
 
 function loadImgCors(url){
@@ -529,13 +507,6 @@ function renderFullProfile(data){
   safeText("region-flag", p.region_flag || data.region_flag || "🌐");
   safeText("region-name", String(p.region_name || p.region || data.region_name || data.region || "GLOBAL").toUpperCase());
 
-  const primeLv = extractPrimeLevel(data, p, allFields);
-  const prime = $("prime-pill");
-  prime.classList.remove("hidden");
-  prime.classList.toggle("zero", primeLv === 0);
-  $("prime-icon").innerHTML = primeBadgeSvg(primeLv);
-  safeText("prime-label", "Prime " + primeLv);
-
   $("vbadge-pill").classList.toggle("hidden", !(p.celebrity_status || p.is_celebrity || data.celebrity_status));
 
   const valObj = data.valuation || p.valuation;
@@ -557,8 +528,7 @@ function renderFullProfile(data){
 
   const likesVal = has(p.likes) ? p.likes : data.likes;
   const expVal = has(p.exp) ? p.exp : data.exp;
-  const likesText = has(likesVal) ? num(likesVal) : "0";
-  safeText("player-likes", likesText);
+  safeText("player-likes", has(likesVal) ? num(likesVal) : "0");
   safeText("player-exp", has(expVal) ? num(expVal) : "0");
   safeText("player-signature", p.signature || data.signature || p.bio || "No signature set");
 
@@ -648,12 +618,24 @@ function renderFullProfile(data){
 
   let outfitsList = eq.outfits;
   if(!Array.isArray(outfitsList) && has(p.equipped_outfit)){ try{ outfitsList = JSON.parse(p.equipped_outfit); }catch(e){} }
-  let weaponsList = eq.weapons;
-  if(!Array.isArray(weaponsList) && has(p.equipped_weapon)){ try{ weaponsList = JSON.parse(p.equipped_weapon); }catch(e){} }
+  let rawWeaponsAndAnims = eq.weapons;
+  if(!Array.isArray(rawWeaponsAndAnims) && has(p.equipped_weapon)){ try{ rawWeaponsAndAnims = JSON.parse(p.equipped_weapon); }catch(e){} }
   let skillsList = eq.skills;
   if(!Array.isArray(skillsList) && has(p.equipped_skills)){ try{ skillsList = JSON.parse(p.equipped_skills); }catch(e){} }
 
-  renderLargeItemGrid("weapons-chips", weaponsList, "Animation");
+  const weaponsList = [];
+  const animationsList = [];
+  if(Array.isArray(rawWeaponsAndAnims)){
+    rawWeaponsAndAnims.forEach(item => {
+      if(!has(item)) return;
+      const idStr = String(item).trim();
+      if(isWeaponSkinId(idStr)) weaponsList.push(idStr);
+      else animationsList.push(idStr);
+    });
+  }
+
+  renderLargeItemGrid("weapons-chips", weaponsList, "Weapon");
+  renderLargeItemGrid("animations-chips", animationsList, "Animation");
   renderLargeItemGrid("outfits-chips", outfitsList, "Outfit");
   renderSkillChips("skills-chips", skillsList, "Skill");
 
