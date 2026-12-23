@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000">
-<title>Grin - Free Fire UID Inspector</title>
+<title>GRIN - Free Fire UID Inspector</title>
 <meta name="claude:search" content="Grin UID Checker is a Free Fire player lookup page. Enter a numeric UID and tap CHECK INFO to see a player report with rank, guild, pet, armory and downloadable raw fields.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
@@ -76,17 +76,17 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .profile{padding:22px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:18px}
 .pinfo{min-width:0;flex:1}
 
-/* Avatar + Full Banner side by side */
+/* Avatar + Banner side by side without extra black side padding */
 .mv-media-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .av-frame{width:84px;height:84px;border-radius:16px;border:1.5px solid rgba(255,213,107,.55);background:rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
 .av-frame img{width:100%;height:100%;object-fit:cover;display:block}
-.mv-banner-frame{flex:1;min-width:0;height:84px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.mv-banner-frame img{width:100%;height:100%;object-fit:contain;display:block;background:#0d0e14}
+.mv-banner-frame{height:84px;width:auto;max-width:calc(100% - 94px);border-radius:16px;border:1px solid var(--line);background:transparent;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto}
+.mv-banner-frame img{height:84px;width:auto;max-width:100%;object-fit:cover;display:block}
 
-/* Single-line name + level below */
-.pname{font-size:clamp(1.15rem,5.2vw,1.85rem);font-weight:900;letter-spacing:-.4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 8px}
-.mv-sub-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.lvl{flex:none;display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px}
+/* Larger single-line name + smaller level/icons below */
+.pname{font-size:clamp(1.45rem,6.4vw,2.15rem);font-weight:900;letter-spacing:-.5px;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 8px}
+.mv-sub-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;margin-bottom:10px}
+.lvl{flex:none;display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.72rem;padding:4px 11px;border-radius:999px}
 
 .mv-meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:.84rem;color:var(--mut);margin-bottom:10px}
 .mv-meta-item{display:inline-flex;align-items:center;gap:6px}
@@ -97,8 +97,8 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .pill.prime.zero{color:var(--mut);border-color:var(--line);background:rgba(255,255,255,.06)}
 .pill.verified{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.08)}
 .prime-badge-svg{width:26px;height:22px;display:block;flex:none}
-.uid-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
-.mini-copy{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:16px}
+.uid-line{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;color:var(--mut);font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
+.mini-copy{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:13px}
 .activity-box{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);display:grid;grid-template-columns:1fr;gap:8px}
 .act-item{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.78rem}
 .act-item span{color:var(--mut)}
@@ -129,7 +129,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .k{font-size:.7rem;text-transform:uppercase;letter-spacing:1.4px;color:rgba(255,255,255,.52);white-space:nowrap;align-self:center}
 .v{font-family:var(--mono);font-size:.95rem;font-weight:600;text-align:right;word-break:break-word;min-width:0}
 .armory,.explorer,.share-card-box{padding:20px}
-.gear{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
+.gear{display:grid;grid-template-columns:1fr;gap:14px}
 .gear-box{padding:16px;border-radius:18px;background:rgba(0,0,0,.32);border:1px solid var(--stroke-soft);min-width:0}
 .gear-box>b{display:block;font-size:.84rem;margin-bottom:12px;color:#ffd56b}
 .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
@@ -142,11 +142,6 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .skill-card img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:rgba(0,0,0,.35);padding:3px;flex:none}
 .skill-card span{font-family:var(--sans);font-size:.78rem;font-weight:700;color:#fff;line-height:1.25}
 .empty{font-family:var(--mono);font-size:.72rem;padding:6px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--dim);display:inline-flex}
-.fids{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.fid{padding:12px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--stroke-soft);min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.fid small{display:block;font-size:.64rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim)}
-.fid img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.05);padding:4px}
-.fid b{font-family:var(--sans);font-size:.78rem;font-weight:700;word-break:break-word}
 .explorer{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .explorer>svg{font-size:30px}
 .dl-title{font-size:1.1rem}
@@ -183,8 +178,8 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .toast.err{border-color:rgba(255,255,255,.7)}
 .anim-off,body.tab-off *{animation-play-state:paused!important}
 @media(max-width:767px){.glass{background:rgba(24,24,24,.78);backdrop-filter:none;-webkit-backdrop-filter:none}}
-@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.fids{grid-template-columns:repeat(4,1fr)}.gear{grid-template-columns:repeat(3,1fr)}.search-form{flex-direction:row}.go-btn{padding:0 36px}.input-wrap{flex:1}}
-@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(4,1fr);max-width:none;margin-left:-210px;margin-right:-210px}.profile{flex-direction:row;justify-content:space-between;align-items:flex-start}.stats{width:360px}.explorer{flex-direction:row;align-items:center;flex-wrap:wrap}.explorer>div:not(.dl-meta){flex:1}.fids{grid-template-columns:repeat(7,1fr)}}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.gear{grid-template-columns:repeat(3,1fr)}.search-form{flex-direction:row}.go-btn{padding:0 36px}.input-wrap{flex:1}}
+@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}.features{grid-template-columns:repeat(4,1fr);max-width:none;margin-left:-210px;margin-right:-210px}.profile{flex-direction:row;justify-content:space-between;align-items:flex-start}.stats{width:360px}.explorer{flex-direction:row;align-items:center;flex-wrap:wrap}.explorer>div:not(.dl-meta){flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -234,7 +229,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 
     <div class="activity-box">
       <div class="act-item"><span>Account Created</span><b id="player-created">-</b></div>
-      <div class="act-item"><span>Account Age</span><b id="player-age-detail">-</b></div>
+      <div class="act-item"><span>Age</span><b id="player-age-detail">-</b></div>
       <div class="act-item"><span>Last Login</span><b id="player-last-login">-</b></div>
     </div>
 
@@ -297,25 +292,9 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 <div class="armory glass">
   <h3 class="sec-h">Armory, Wardrobe & Fashion IDs</h3>
   <div class="gear">
-    <div class="gear-box"><b>Equipped Weapons</b><div class="item-grid" id="weapons-chips"></div></div>
+    <div class="gear-box"><b>Equipped Animation</b><div class="item-grid" id="weapons-chips"></div></div>
     <div class="gear-box"><b>Equipped Outfits</b><div class="item-grid" id="outfits-chips"></div></div>
     <div class="gear-box"><b>Equipped Skills</b><div class="skill-chips" id="skills-chips"></div></div>
-  </div>
-  <div class="fids">
-    <div class="fid"><small>Avatar</small><img alt="" onerror="this.style.display='none'" id="img-avatar"><b id="fid-avatar">-</b></div>
-    <div class="fid"><small>Banner</small><img alt="" onerror="this.style.display='none'" id="img-banner"><b id="fid-banner">-</b></div>
-    <div class="fid"><small>Booyah Pass</small><b id="fid-bpid">-</b></div>
-    <div class="fid"><small>BP Badges</small><b id="fid-bpbadges">-</b></div>
-    <div class="fid"><small>Pin</small><b id="fid-pin">-</b></div>
-    <div class="fid"><small>Badge</small><b id="fid-badge">-</b></div>
-    <div class="fid"><small>Head</small><img alt="" onerror="this.style.display='none'" id="img-head"><b id="fid-head">-</b></div>
-    <div class="fid"><small>Mask</small><img alt="" onerror="this.style.display='none'" id="img-mask"><b id="fid-mask">-</b></div>
-    <div class="fid"><small>Face Paint</small><img alt="" onerror="this.style.display='none'" id="img-facepaint"><b id="fid-facepaint">-</b></div>
-    <div class="fid"><small>Top</small><img alt="" onerror="this.style.display='none'" id="img-top"><b id="fid-top">-</b></div>
-    <div class="fid"><small>Bottom</small><img alt="" onerror="this.style.display='none'" id="img-bottom"><b id="fid-bottom">-</b></div>
-    <div class="fid"><small>Shoe</small><img alt="" onerror="this.style.display='none'" id="img-shoe"><b id="fid-shoe">-</b></div>
-    <div class="fid"><small>Animation</small><b id="fid-animation">-</b></div>
-    <div class="fid"><small>Transform</small><b id="fid-transform">-</b></div>
   </div>
 </div>
 
@@ -347,7 +326,7 @@ const KNOWN_SKILLS = {
 const KNOWN_ITEMS = {
   "902000242": "Avatar 902000242",
   "901052003": "Banner 901052003",
-  "912052002": "Weapon 912052002",
+  "912052002": "Animation 912052002",
   "205000059": "Shoes 205000059",
   "203043040": "Top 203043040",
   "211035049": "Mask 211035049",
@@ -674,23 +653,9 @@ function renderFullProfile(data){
   let skillsList = eq.skills;
   if(!Array.isArray(skillsList) && has(p.equipped_skills)){ try{ skillsList = JSON.parse(p.equipped_skills); }catch(e){} }
 
-  renderLargeItemGrid("weapons-chips", weaponsList, "Weapon");
+  renderLargeItemGrid("weapons-chips", weaponsList, "Animation");
   renderLargeItemGrid("outfits-chips", outfitsList, "Outfit");
   renderSkillChips("skills-chips", skillsList, "Skill");
-
-  const fm = {avatar:"avatar_id",banner:"banner_id",bpid:"bp_id",bpbadges:"bp_badges",pin:"pin_id",badge:"badge_id",head:"head_id",mask:"mask_id",facepaint:"face_paint_id",top:"top_id",bottom:"bottom_id",shoe:"shoe_id",animation:"animation_id",transform:"transform_animation_id"};
-  Object.keys(fm).forEach(k => {
-    const val = eq[fm[k]];
-    const key = has(val) ? String(val).trim() : "";
-    const showVal = key ? (KNOWN_ITEMS[key] || key) : "-";
-    safeText("fid-" + k, showVal);
-    const imgEl = $("img-" + k);
-    if(imgEl){
-      const u = ffItemImgUrl(val);
-      if(u){ imgEl.style.display = "block"; imgEl.src = u; }
-      else { imgEl.style.display = "none"; imgEl.removeAttribute("src"); }
-    }
-  });
 
   $("dl-count").textContent = Object.keys(allFields).length;
   $("dl-file-name").textContent = ($("player-uid").textContent || "uid") + ".txt";
@@ -716,7 +681,7 @@ function renderLargeItemGrid(id, list, prefix){
       const sm = document.createElement("small");
       sm.textContent = prefix;
       const b = document.createElement("b");
-      b.textContent = KNOWN_ITEMS[key] || key;
+      b.textContent = KNOWN_ITEMS[key] || `${prefix} ${key}`;
       card.appendChild(sm);
       card.appendChild(b);
       box.appendChild(card);
