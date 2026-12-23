@@ -73,17 +73,21 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .error h4{font-size:1.05rem;margin-bottom:4px}
 .error p{color:var(--mut);font-size:.9rem;line-height:1.5}
 .results{display:flex;flex-direction:column;gap:16px;scroll-margin-top:96px}
-.profile{padding:22px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:20px}
+.profile{padding:22px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:18px}
 .pinfo{min-width:0;flex:1}
-.mv-media-row{display:flex;align-items:stretch;gap:10px;margin-bottom:14px}
+
+/* Avatar + Full Banner side by side */
+.mv-media-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .av-frame{width:84px;height:84px;border-radius:16px;border:1.5px solid rgba(255,213,107,.55);background:rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
 .av-frame img{width:100%;height:100%;object-fit:cover;display:block}
-.mv-banner-frame{flex:1;min-width:0;height:84px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);overflow:hidden;display:grid;place-items:center}
-.mv-banner-frame img{width:100%;height:100%;object-fit:cover;display:block}
-.mv-name-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
-.pname{font-size:1.85rem;font-weight:900;letter-spacing:-.5px;line-height:1.15;word-break:break-word;margin:0}
-.pname.long{font-size:1.5rem}.pname.xlong{font-size:1.2rem}
+.mv-banner-frame{flex:1;min-width:0;height:84px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mv-banner-frame img{width:100%;height:100%;object-fit:contain;display:block;background:#0d0e14}
+
+/* Single-line name + level below */
+.pname{font-size:clamp(1.15rem,5.2vw,1.85rem);font-weight:900;letter-spacing:-.4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0 8px}
+.mv-sub-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .lvl{flex:none;display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px}
+
 .mv-meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:.84rem;color:var(--mut);margin-bottom:10px}
 .mv-meta-item{display:inline-flex;align-items:center;gap:6px}
 .mv-meta-item b{font-family:var(--mono);color:#fff;font-weight:700}
@@ -94,25 +98,23 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .pill.verified{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.08)}
 .prime-badge-svg{width:26px;height:22px;display:block;flex:none}
 .uid-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
-.uid-line b{font-family:var(--mono);color:#fff;font-size:1rem;letter-spacing:0}
 .mini-copy{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:16px}
-.activity-box{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);display:grid;grid-template-columns:1fr;gap:8px}
+.activity-box{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);display:grid;grid-template-columns:1fr;gap:8px}
 .act-item{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.78rem}
 .act-item span{color:var(--mut)}
 .act-item b{font-family:var(--mono);color:#fff;text-align:right;font-size:.76rem}
+
+/* Bio inside first profile card under dates */
+.first-bio-box{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft)}
+.first-bio-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.first-bio-top span{font-size:.66rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);font-weight:700}
+.first-bio-box p{line-height:1.55;word-break:break-word;white-space:pre-wrap;font-size:.86rem;color:#fff}
+
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{padding:14px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);display:flex;flex-direction:column;gap:8px;min-width:0}
 .stat small{font-size:.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim)}
 .stat b{font-family:var(--mono);font-size:1.3rem;word-break:break-word}
-.bio{padding:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
-.bio-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bio h3,.sec-h{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--mut)}
-.bio p{line-height:1.6;word-break:break-word;white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);padding:12px 14px;border-radius:14px;width:100%}
-.banner-preview{width:100%;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);overflow:hidden;position:relative;min-height:108px;display:grid;place-items:center}
-.banner-preview img{width:100%;height:118px;object-fit:cover;display:block}
-.banner-fallback{padding:16px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.banner-fallback small{display:block;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
-.banner-fallback b{font-family:var(--mono);font-size:.95rem}
+.sec-h{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
 .prog-wrap{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 12px}
 .prog-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .4s ease}
 .cards{display:grid;grid-template-columns:1fr;gap:16px}
@@ -127,26 +129,24 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .k{font-size:.7rem;text-transform:uppercase;letter-spacing:1.4px;color:rgba(255,255,255,.52);white-space:nowrap;align-self:center}
 .v{font-family:var(--mono);font-size:.95rem;font-weight:600;text-align:right;word-break:break-word;min-width:0}
 .armory,.explorer,.share-card-box{padding:20px}
-.sec-h{margin-bottom:16px}
 .gear{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:18px}
 .gear-box{padding:16px;border-radius:18px;background:rgba(0,0,0,.32);border:1px solid var(--stroke-soft);min-width:0}
 .gear-box>b{display:block;font-size:.84rem;margin-bottom:12px;color:#ffd56b}
-.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
-.item-card{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-height:116px;justify-content:center}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+.item-card{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-height:118px;justify-content:center}
 .item-card img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:rgba(0,0,0,.35);padding:4px}
-.item-card b{font-family:var(--mono);font-size:.74rem;color:#fff;word-break:break-word}
-.item-card small{font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
-.skill-chips{display:flex;flex-wrap:wrap;gap:8px}
-.skill-card{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:8px 10px;display:inline-flex;align-items:center;gap:8px}
-.skill-card img{width:36px;height:36px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35);padding:2px}
-.skill-card span{font-family:var(--mono);font-size:.74rem;font-weight:700;color:#fff}
-.gchip,.empty{font-family:var(--mono);font-size:.72rem;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px}
-.empty{color:var(--dim);border-style:dashed}
+.item-card b{font-family:var(--sans);font-size:.76rem;font-weight:700;color:#fff;word-break:break-word}
+.item-card small{font-size:.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
+.skill-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.skill-card{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:10px;display:flex;align-items:center;gap:10px}
+.skill-card img{width:42px;height:42px;object-fit:contain;border-radius:10px;background:rgba(0,0,0,.35);padding:3px;flex:none}
+.skill-card span{font-family:var(--sans);font-size:.78rem;font-weight:700;color:#fff;line-height:1.25}
+.empty{font-family:var(--mono);font-size:.72rem;padding:6px 10px;border-radius:999px;border:1px dashed var(--line);color:var(--dim);display:inline-flex}
 .fids{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .fid{padding:12px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--stroke-soft);min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
 .fid small{display:block;font-size:.64rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--dim)}
 .fid img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.05);padding:4px}
-.fid b{font-family:var(--mono);font-size:.82rem;word-break:break-word}
+.fid b{font-family:var(--sans);font-size:.78rem;font-weight:700;word-break:break-word}
 .explorer{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .explorer>svg{font-size:30px}
 .dl-title{font-size:1.1rem}
@@ -210,41 +210,46 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
       <div class="av-frame" id="avatar-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
       <div class="mv-banner-frame" id="mv-banner-box"></div>
     </div>
-    <div class="mv-name-row">
-      <h2 class="pname" id="player-name">-</h2>
+
+    <h2 class="pname" id="player-name">-</h2>
+    <div class="mv-sub-row">
       <span class="lvl" id="level-badge">LV. 0</span>
+      <div class="uid-line">
+        <button class="mini-copy" onclick="copyUid()" aria-label="Copy UID" title="Copy UID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+        <button class="mini-copy" onclick="sharePlayerLink()" aria-label="Share Link" title="Share Player Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      </div>
     </div>
+
     <div class="mv-meta-line">
-      <span class="mv-meta-item">ID: <b id="player-uid">-</b></span>
-      <span class="mv-meta-item">♥ Likes: <b id="mv-likes">0</b></span>
+      <span class="mv-meta-item">UID: <b id="player-uid">-</b></span>
       <span class="mv-meta-item">Region: <span id="region-flag">🌐</span> <b id="region-name">GLOBAL</b></span>
     </div>
+
     <div class="pills">
       <span class="pill" id="account-age-pill">Account Age: -</span>
       <span class="pill prime" id="prime-pill"><span id="prime-icon"></span><span id="prime-label">Prime 0</span></span>
       <span class="pill verified hidden" id="vbadge-pill">Verified</span>
       <span class="pill hidden" id="valuation-pill"></span>
     </div>
-    <div class="uid-line">
-      <button class="mini-copy" onclick="copyUid()" aria-label="Copy UID" title="Copy UID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
-      <button class="mini-copy" onclick="sharePlayerLink()" aria-label="Share Link" title="Share Player Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
-    </div>
+
     <div class="activity-box">
       <div class="act-item"><span>Account Created</span><b id="player-created">-</b></div>
+      <div class="act-item"><span>Account Age</span><b id="player-age-detail">-</b></div>
       <div class="act-item"><span>Last Login</span><b id="player-last-login">-</b></div>
     </div>
+
+    <div class="first-bio-box">
+      <div class="first-bio-top">
+        <span>Bio / Signature</span>
+        <button class="mini-copy" onclick="copyBio()" aria-label="Copy bio" title="Copy bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+      </div>
+      <p id="player-signature">-</p>
+    </div>
   </div>
+
   <div class="stats">
     <div class="stat"><span class="stat-ic h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></span><small>Likes</small><b id="player-likes">0</b></div>
     <div class="stat"><span class="stat-ic s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><small>EXP</small><b id="player-exp">0</b></div>
-  </div>
-</div>
-
-<div class="bio glass">
-  <div class="bio-top"><h3>Bio / Signature</h3><button class="mini-copy" onclick="copyBio()" aria-label="Copy bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
-  <p id="player-signature">-</p>
-  <div class="banner-preview" id="banner-box">
-    <div class="banner-fallback"><small>Equipped Banner</small><b id="banner-id-label">-</b></div>
   </div>
 </div>
 
@@ -331,8 +336,26 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 <script>
 const API_BASE = "https://auraffxserverinfocheckerapi.onrender.com";
 const FF_ICON_CDN = "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG";
-const KNOWN_SKILLS = {};
-const KNOWN_ITEMS = {};
+
+// Optional local fallback names for known/seen IDs (API does not return item names)
+const KNOWN_SKILLS = {
+  "706": "Skill 706",
+  "306": "Skill 306",
+  "4906": "Skill 4906",
+  "7406": "Skill 7406"
+};
+const KNOWN_ITEMS = {
+  "902000242": "Avatar 902000242",
+  "901052003": "Banner 901052003",
+  "912052002": "Weapon 912052002",
+  "205000059": "Shoes 205000059",
+  "203043040": "Top 203043040",
+  "211035049": "Mask 211035049",
+  "214000000": "Face Paint 214000000",
+  "204000844": "Pants 204000844",
+  "211000303": "Hair 211000303"
+};
+
 let currentPlayerData = null, allFields = {};
 const $ = id => document.getElementById(id);
 const safeText = (id, t) => { const e = $(id); if (e) e.textContent = t; };
@@ -355,11 +378,14 @@ function primeBadgeSvg(lv){
 }
 
 function extractPrimeLevel(data, p, map){
-  const keys = ["prime_level","primeLevel","prime","prime_lv","vip_level","diamond_level"];
+  const keys = ["prime_level","primeLevel","prime","prime_lv","vip_level","diamond_level","credit_score_level"];
   for(const k of keys){
-    if(has(p[k])) return Math.max(0, Math.min(8, Number(p[k]) || 0));
-    if(has(data[k])) return Math.max(0, Math.min(8, Number(data[k]) || 0));
-    if(has(map[k])) return Math.max(0, Math.min(8, Number(map[k]) || 0));
+    for(const src of [p, data, map]){
+      if(src && has(src[k]) && !isNaN(Number(src[k]))){
+        const v = Number(src[k]);
+        if(v >= 0 && v <= 8) return v;
+      }
+    }
   }
   return 0;
 }
@@ -414,7 +440,7 @@ function formatDateTime(val){
 
 function formatAccountAge(createdVal){
   const d = parseDateValue(createdVal);
-  if(!d) return { short:"", long:"", yearsDecimal:"" };
+  if(!d) return { short:"", long:"-", yearsDecimal:"0.0" };
   const diffMs = Date.now() - d.getTime();
   if(diffMs <= 0) return { short:"New Account", long:"New Account", yearsDecimal:"0.0" };
   const totalDays = Math.floor(diffMs / 86400000);
@@ -428,7 +454,7 @@ function formatAccountAge(createdVal){
   const longText = parts.length > 1 ? parts.slice(0,-1).join(", ") + " and " + parts[parts.length-1] : parts[0];
   return {
     short: years >= 1 ? `${years} Year${years>1?"s":""} Old` : `${totalDays}d Old`,
-    long: `Age: ${longText} old`,
+    long: `${longText} (${totalDays.toLocaleString()}d)`,
     yearsDecimal: (totalDays / 365.25).toFixed(1)
   };
 }
@@ -520,7 +546,6 @@ function renderFullProfile(data){
   const name = p.name || p.nickname || data.name || "Unknown Player";
   safeText("level-badge", "LV. " + (has(p.level) ? p.level : (has(data.level) ? data.level : 0)));
   safeText("player-name", name);
-  { const n = $("player-name"), L = Array.from(name).length; n.classList.toggle("long", L > 14 && L <= 22); n.classList.toggle("xlong", L > 22); }
   safeText("player-uid", p.uid || data.uid || "N/A");
   safeText("region-flag", p.region_flag || data.region_flag || "🌐");
   safeText("region-name", String(p.region_name || p.region || data.region_name || data.region || "GLOBAL").toUpperCase());
@@ -547,6 +572,7 @@ function renderFullProfile(data){
   const loginRaw = p.last_login || data.last_login || allFields.last_login || allFields.lastLoginAt;
   const ageInfo = formatAccountAge(createdRaw);
   safeText("player-created", formatDateTime(createdRaw));
+  safeText("player-age-detail", ageInfo.long);
   safeText("player-last-login", formatDateTime(loginRaw));
   safeText("account-age-pill", ageInfo.short || "Live Player Report");
 
@@ -554,7 +580,6 @@ function renderFullProfile(data){
   const expVal = has(p.exp) ? p.exp : data.exp;
   const likesText = has(likesVal) ? num(likesVal) : "0";
   safeText("player-likes", likesText);
-  safeText("mv-likes", likesText);
   safeText("player-exp", has(expVal) ? num(expVal) : "0");
   safeText("player-signature", p.signature || data.signature || p.bio || "No signature set");
 
@@ -569,13 +594,8 @@ function renderFullProfile(data){
   }
 
   const bannerId = eq.banner_id || p.banner_id || data.banner_id || "-";
-  safeText("banner-id-label", has(bannerId) ? bannerId : "-");
   const mvBanner = $("mv-banner-box");
   mvBanner.innerHTML = "";
-  const bannerBox = $("banner-box");
-  bannerBox.querySelectorAll("img").forEach(el => el.remove());
-  const fb = bannerBox.querySelector(".banner-fallback");
-  if(fb) fb.style.display = "flex";
   const bannerUrl = ffItemImgUrl(bannerId);
   if(bannerUrl){
     const mvImg = document.createElement("img");
@@ -583,13 +603,6 @@ function renderFullProfile(data){
     mvImg.alt = "Banner";
     mvImg.onerror = () => mvImg.remove();
     mvBanner.appendChild(mvImg);
-
-    const bImg = document.createElement("img");
-    bImg.src = bannerUrl;
-    bImg.alt = "Banner";
-    bImg.onload = () => { if(fb) fb.style.display = "none"; };
-    bImg.onerror = () => { bImg.remove(); if(fb) fb.style.display = "flex"; };
-    bannerBox.appendChild(bImg);
   }
 
   const br = p.battle_royale || data.battle_royale || {};
@@ -655,17 +668,11 @@ function renderFullProfile(data){
   }
 
   let outfitsList = eq.outfits;
-  if(!Array.isArray(outfitsList) && has(p.equipped_outfit)){
-    try{ outfitsList = JSON.parse(p.equipped_outfit); }catch(e){}
-  }
+  if(!Array.isArray(outfitsList) && has(p.equipped_outfit)){ try{ outfitsList = JSON.parse(p.equipped_outfit); }catch(e){} }
   let weaponsList = eq.weapons;
-  if(!Array.isArray(weaponsList) && has(p.equipped_weapon)){
-    try{ weaponsList = JSON.parse(p.equipped_weapon); }catch(e){}
-  }
+  if(!Array.isArray(weaponsList) && has(p.equipped_weapon)){ try{ weaponsList = JSON.parse(p.equipped_weapon); }catch(e){} }
   let skillsList = eq.skills;
-  if(!Array.isArray(skillsList) && has(p.equipped_skills)){
-    try{ skillsList = JSON.parse(p.equipped_skills); }catch(e){}
-  }
+  if(!Array.isArray(skillsList) && has(p.equipped_skills)){ try{ skillsList = JSON.parse(p.equipped_skills); }catch(e){} }
 
   renderLargeItemGrid("weapons-chips", weaponsList, "Weapon");
   renderLargeItemGrid("outfits-chips", outfitsList, "Outfit");
@@ -674,7 +681,8 @@ function renderFullProfile(data){
   const fm = {avatar:"avatar_id",banner:"banner_id",bpid:"bp_id",bpbadges:"bp_badges",pin:"pin_id",badge:"badge_id",head:"head_id",mask:"mask_id",facepaint:"face_paint_id",top:"top_id",bottom:"bottom_id",shoe:"shoe_id",animation:"animation_id",transform:"transform_animation_id"};
   Object.keys(fm).forEach(k => {
     const val = eq[fm[k]];
-    const showVal = has(val) ? val : "-";
+    const key = has(val) ? String(val).trim() : "";
+    const showVal = key ? (KNOWN_ITEMS[key] || key) : "-";
     safeText("fid-" + k, showVal);
     const imgEl = $("img-" + k);
     if(imgEl){
@@ -781,123 +789,90 @@ window.downloadProfileCard = async () => {
   const ageInfo = formatAccountAge(createdRaw);
 
   const canvas = document.createElement("canvas");
-  canvas.width = 960;
-  canvas.height = 1140;
+  canvas.width = 960; canvas.height = 1140;
   const ctx = canvas.getContext("2d");
 
   const bg = ctx.createLinearGradient(0, 0, 960, 1140);
-  bg.addColorStop(0, "#12110d");
-  bg.addColorStop(0.5, "#09090b");
-  bg.addColorStop(1, "#16130b");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, 960, 1140);
+  bg.addColorStop(0, "#12110d"); bg.addColorStop(0.5, "#09090b"); bg.addColorStop(1, "#16130b");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 960, 1140);
 
-  ctx.strokeStyle = "rgba(255,213,107,0.75)";
-  ctx.lineWidth = 4;
-  drawRoundRect(ctx, 28, 28, 904, 1084, 34);
-  ctx.stroke();
+  ctx.strokeStyle = "rgba(255,213,107,0.75)"; ctx.lineWidth = 4;
+  drawRoundRect(ctx, 28, 28, 904, 1084, 34); ctx.stroke();
 
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "900 30px Manrope, sans-serif";
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 30px Manrope, sans-serif";
   ctx.fillText("GRIN  •  FREE FIRE PROFILE", 68, 96);
 
   drawRoundRect(ctx, 646, 62, 258, 52, 26);
   ctx.fillStyle = "rgba(255,213,107,0.08)"; ctx.fill();
   ctx.strokeStyle = "rgba(255,213,107,0.65)"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = "#ffd56b";
-  ctx.font = "700 22px JetBrains Mono, monospace";
-  ctx.textAlign = "center";
-  ctx.fillText("UID " + uid, 775, 96);
-  ctx.textAlign = "left";
+  ctx.fillStyle = "#ffd56b"; ctx.font = "700 22px JetBrains Mono, monospace";
+  ctx.textAlign = "center"; ctx.fillText("UID " + uid, 775, 96); ctx.textAlign = "left";
 
   drawRoundRect(ctx, 68, 162, 162, 162, 22);
-  ctx.save(); ctx.clip();
-  ctx.fillStyle = "#191510"; ctx.fillRect(68, 162, 162, 162);
+  ctx.save(); ctx.clip(); ctx.fillStyle = "#191510"; ctx.fillRect(68, 162, 162, 162);
   if(avImg) ctx.drawImage(avImg, 68, 162, 162, 162);
-  ctx.restore();
-  ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 3;
+  ctx.restore(); ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 3;
   drawRoundRect(ctx, 68, 162, 162, 162, 22); ctx.stroke();
 
   drawRoundRect(ctx, 252, 162, 434, 162, 22);
-  ctx.save(); ctx.clip();
-  ctx.fillStyle = "#1b1d36"; ctx.fillRect(252, 162, 434, 162);
+  ctx.save(); ctx.clip(); ctx.fillStyle = "#1b1d36"; ctx.fillRect(252, 162, 434, 162);
   if(bannerImg){ ctx.drawImage(bannerImg, 252, 162, 434, 162); }
   ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(252, 162, 434, 162);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "900 42px Manrope, sans-serif";
+  ctx.fillStyle = "#ffffff"; ctx.font = "900 42px Manrope, sans-serif";
   ctx.fillText(name.slice(0, 18), 282, 234);
-  ctx.fillStyle = "#ffd56b";
-  ctx.font = "800 24px JetBrains Mono, monospace";
+  ctx.fillStyle = "#ffd56b"; ctx.font = "800 24px JetBrains Mono, monospace";
   ctx.fillText(`${lvl}  •  ${reg}`, 282, 286);
-  ctx.restore();
-  ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
+  ctx.restore(); ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
   drawRoundRect(ctx, 252, 162, 434, 162, 22); ctx.stroke();
 
-  ctx.beginPath();
-  ctx.arc(806, 243, 76, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.arc(806, 243, 76, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(255,213,107,0.06)"; ctx.fill();
   ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 3; ctx.stroke();
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#ffd56b";
-  ctx.font = "900 44px JetBrains Mono, monospace";
+  ctx.textAlign = "center"; ctx.fillStyle = "#ffd56b"; ctx.font = "900 44px JetBrains Mono, monospace";
   ctx.fillText(ageInfo.yearsDecimal || "0.0", 806, 246);
-  ctx.fillStyle = "rgba(255,255,255,0.72)";
-  ctx.font = "700 15px Manrope, sans-serif";
-  ctx.fillText("YEARS AGE", 806, 276);
-  ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.font = "700 15px Manrope, sans-serif";
+  ctx.fillText("YEARS AGE", 806, 276); ctx.textAlign = "left";
 
   drawRoundRect(ctx, 68, 368, 824, 210, 24);
   ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
   ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 28px Manrope, sans-serif";
+  ctx.fillStyle = "#ffffff"; ctx.font = "700 28px Manrope, sans-serif";
   ctx.fillText("Account created: " + created, 106, 438);
-  ctx.fillText(ageInfo.long || "Age: -", 106, 494);
+  ctx.fillText("Age: " + (ageInfo.long || "-"), 106, 494);
   ctx.fillText("Last login: " + lastLogin, 106, 550);
 
   drawRoundRect(ctx, 68, 608, 824, 178, 24);
   ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
   ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = "rgba(255,255,255,0.65)";
-  ctx.font = "800 18px Manrope, sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,0.65)"; ctx.font = "800 18px Manrope, sans-serif";
   ctx.fillText("BIO", 106, 656);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 30px Manrope, sans-serif";
+  ctx.fillStyle = "#ffffff"; ctx.font = "700 30px Manrope, sans-serif";
   ctx.fillText(bio.slice(0, 46), 106, 718);
 
   const drawMode = (x, title, tier, pts) => {
     drawRoundRect(ctx, x, 816, 398, 198, 24);
     ctx.fillStyle = "rgba(255,213,107,0.04)"; ctx.fill();
     ctx.strokeStyle = "rgba(255,213,107,0.35)"; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = "rgba(255,255,255,0.72)";
-    ctx.font = "800 20px Manrope, sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.font = "800 20px Manrope, sans-serif";
     ctx.fillText(title, x+36, 868);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "900 44px Manrope, sans-serif";
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 44px Manrope, sans-serif";
     ctx.fillText(tier.slice(0, 14), x+36, 932);
-    ctx.fillStyle = "rgba(255,255,255,0.78)";
-    ctx.font = "600 28px JetBrains Mono, monospace";
+    ctx.fillStyle = "rgba(255,255,255,0.78)"; ctx.font = "600 28px JetBrains Mono, monospace";
     ctx.fillText(pts, x+36, 982);
   };
   drawMode(68, "BATTLE ROYALE", brTier, brPts);
   drawMode(494, "CLASH SQUAD", csTier, csPts);
 
-  ctx.fillStyle = "rgba(255,255,255,0.82)";
-  ctx.font = "700 23px Manrope, sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,0.82)"; ctx.font = "700 23px Manrope, sans-serif";
   ctx.fillText(`♥ Likes: ${likes}  •  Guild: ${guild}`, 68, 1054);
-  ctx.fillStyle = "rgba(255,255,255,0.62)";
-  ctx.font = "600 23px JetBrains Mono, monospace";
+  ctx.fillStyle = "rgba(255,255,255,0.62)"; ctx.font = "600 23px JetBrains Mono, monospace";
   ctx.fillText("gruidchecker.vercel.app", 68, 1092);
 
   canvas.toBlob(blob => {
     if(!blob){ showToast("Could not generate card", true); return; }
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `grin-${uid}-card.png`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+    const a = document.createElement("a"); a.href = url; a.download = `grin-${uid}-card.png`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 4000);
     showToast("Profile card downloaded!");
   }, "image/png");
