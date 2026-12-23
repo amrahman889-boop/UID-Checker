@@ -81,10 +81,12 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .lvl{display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px}
 .pname{font-size:2rem;font-weight:900;margin:10px 0;letter-spacing:-.5px;line-height:1.15;word-break:break-word}
 .pname.long{font-size:1.6rem}.pname.xlong{font-size:1.25rem}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 .pill{font-size:.72rem;font-weight:700;letter-spacing:.8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
-.pill.prime,.pill.verified{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.08)}
-.prime-ic{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--gold);color:#000;font-size:.62rem;font-weight:900}
+.pill.prime{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.10);padding:4px 12px 4px 6px}
+.pill.prime.zero{color:var(--mut);border-color:var(--line);background:rgba(255,255,255,.06)}
+.pill.verified{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.08)}
+.prime-badge-svg{width:28px;height:24px;display:block;flex:none}
 .uid-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
 .uid-line b{font-family:var(--mono);color:#fff;font-size:1rem;letter-spacing:0}
 .mini-copy{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:16px}
@@ -100,11 +102,11 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .bio-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bio h3,.sec-h{font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;color:var(--mut)}
 .bio p{line-height:1.6;word-break:break-word;white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--stroke-soft);padding:12px 14px;border-radius:14px;width:100%}
-.banner-preview{width:100%;border-radius:16px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,.02));padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;position:relative;min-height:76px}
-.banner-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;pointer-events:none}
-.banner-meta{position:relative;z-index:1}
-.banner-meta small{display:block;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
-.banner-meta b{font-family:var(--mono);font-size:.95rem}
+.banner-preview{width:100%;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.35);overflow:hidden;position:relative;min-height:108px;display:grid;place-items:center}
+.banner-preview img{width:100%;height:118px;object-fit:cover;display:block}
+.banner-fallback{padding:16px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.banner-fallback small{display:block;font-size:.64rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+.banner-fallback b{font-family:var(--mono);font-size:.95rem}
 .prog-wrap{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 12px}
 .prog-fill{height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .4s ease}
 .cards{display:grid;grid-template-columns:1fr;gap:16px}
@@ -128,7 +130,10 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .item-card img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:rgba(0,0,0,.35);padding:4px}
 .item-card b{font-family:var(--mono);font-size:.74rem;color:#fff;word-break:break-word}
 .item-card small{font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
-.skill-chips{display:flex;flex-wrap:wrap;gap:6px}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px}
+.skill-card{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:8px 10px;display:inline-flex;align-items:center;gap:8px}
+.skill-card img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35);padding:2px}
+.skill-card span{font-family:var(--mono);font-size:.74rem;font-weight:700;color:#fff}
 .gchip,.empty{font-family:var(--mono);font-size:.72rem;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px}
 .empty{color:var(--dim);border-style:dashed}
 .fids{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -205,7 +210,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
     <h2 class="pname" id="player-name">-</h2>
     <div class="pills">
       <span class="pill"><span id="region-flag">🌐</span> <span id="region-name">GLOBAL</span></span>
-      <span class="pill prime hidden" id="prime-pill"><span class="prime-ic">P</span><span id="prime-label">Prime</span></span>
+      <span class="pill prime" id="prime-pill"><span id="prime-icon"></span><span id="prime-label">Prime 0</span></span>
       <span class="pill verified hidden" id="vbadge-pill">Verified</span>
       <span class="pill hidden" id="valuation-pill"></span>
     </div>
@@ -228,8 +233,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
   <div class="bio-top"><h3>Bio / Signature</h3><button class="mini-copy" onclick="copyBio()" aria-label="Copy bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
   <p id="player-signature">-</p>
   <div class="banner-preview" id="banner-box">
-    <div class="banner-meta"><small>Equipped Banner ID</small><b id="banner-id-label">-</b></div>
-    <span class="pill" id="banner-status-pill">Live Profile</span>
+    <div class="banner-fallback"><small>Equipped Banner</small><b id="banner-id-label">-</b></div>
   </div>
 </div>
 
@@ -252,7 +256,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 
   <div class="card glass c-meta">
     <div class="card-h"><span class="card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><h3>Account Info</h3></div>
-    <div class="pairs"><div class="pair"><span class="k">Season</span><span class="v" id="meta-season-id">-</span></div><div class="pair"><span class="k">Account Type</span><span class="v" id="meta-account-type">-</span></div><div class="pair"><span class="k">Credit Score</span><span class="v" id="meta-credit-score">-</span></div><div class="pair"><span class="k">Release</span><span class="v" id="meta-release-version">-</span></div><div class="pair"><span class="k">Gender</span><span class="v" id="meta-gender">-</span></div><div class="pair"><span class="k">Language</span><span class="v" id="meta-language">-</span></div><div class="pair"><span class="k">Preferred Mode</span><span class="v" id="meta-mode-prefer">-</span></div><div class="pair"><span class="k">Time Active</span><span class="v" id="meta-time-active">-</span></div></div>
+    <div class="pairs"><div class="pair"><span class="k">Account Type</span><span class="v" id="meta-account-type">-</span></div><div class="pair"><span class="k">Gender</span><span class="v" id="meta-gender">-</span></div><div class="pair"><span class="k">Language</span><span class="v" id="meta-language">-</span></div><div class="pair"><span class="k">Preferred Mode</span><span class="v" id="meta-mode-prefer">-</span></div><div class="pair"><span class="k">Time Active</span><span class="v" id="meta-time-active">-</span></div></div>
   </div>
 
   <div class="card glass c-pet">
@@ -316,16 +320,6 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 <script>
 const API_BASE = "https://auraffxserverinfocheckerapi.onrender.com";
 const FF_ICON_CDN = "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG";
-const KNOWN_ITEMS = {
-  "907192602": "Evo Gun Skin",
-  "912054001": "Weapon Skin",
-  "203056024": "Winter Jacket",
-  "211000342": "Fox Mask",
-  "214000050": "Face Tattoo",
-  "204055002": "Cargo Pants",
-  "205055032": "Slippers",
-  "208000000": "Classic Mask"
-};
 let currentPlayerData = null, allFields = {};
 const $ = id => document.getElementById(id);
 const safeText = (id, t) => { const e = $(id); if (e) e.textContent = t; };
@@ -335,6 +329,16 @@ const num = v => has(v) && !isNaN(Number(v)) ? Number(v).toLocaleString() : "-";
 function ffItemImgUrl(id){
   if(!has(id) || String(id) === "0" || String(id) === "-") return "";
   return `${FF_ICON_CDN}/${encodeURIComponent(String(id).trim())}.png`;
+}
+
+function primeBadgeSvg(lv){
+  const n = Math.max(0, Math.min(8, Number(lv) || 0));
+  if(n === 0){
+    return `<svg class="prime-badge-svg" viewBox="0 0 36 32" fill="none"><path d="M18 3L24 10L33 6L28 24L18 30L8 24L3 6L12 10L18 3Z" fill="#2a2a30" stroke="#7a7a85" stroke-width="2"/><text x="18" y="21" text-anchor="middle" fill="#b8b8c2" font-family="JetBrains Mono,monospace" font-weight="800" font-size="13">0</text></svg>`;
+  }
+  const wings = n >= 5 ? `<path d="M3 11L10 15L6 22L2 16Z" fill="#ff7a1a"/><path d="M33 11L26 15L30 22L34 16Z" fill="#ff7a1a"/>` : "";
+  const crown = n >= 7 ? `<path d="M12 5L15 2L18 5L21 2L24 5" stroke="#fff3b0" stroke-width="1.6" stroke-linecap="round"/>` : "";
+  return `<svg class="prime-badge-svg" viewBox="0 0 36 32" fill="none"><defs><linearGradient id="pg${n}" x1="0" y1="0" x2="36" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff0a8"/><stop offset="50%" stop-color="#ffaa2b"/><stop offset="100%" stop-color="#9e3b08"/></linearGradient></defs>${wings}${crown}<path d="M18 3L24.5 10.5L33 6.5L28.5 24.5L18 30.5L7.5 24.5L3 6.5L11.5 10.5L18 3Z" fill="url(#pg${n})" stroke="#ffe599" stroke-width="1.5"/><text x="18" y="21.5" text-anchor="middle" fill="#170b02" font-family="JetBrains Mono,monospace" font-weight="900" font-size="13">${n}</text></svg>`;
 }
 
 function loadImgCors(url){
@@ -387,18 +391,23 @@ function formatDateTime(val){
 
 function formatAccountAge(createdVal){
   const d = parseDateValue(createdVal);
-  if(!d) return "";
+  if(!d) return { short:"", long:"", yearsDecimal:"" };
   const diffMs = Date.now() - d.getTime();
-  if(diffMs <= 0) return "New Account";
+  if(diffMs <= 0) return { short:"New Account", long:"New Account", yearsDecimal:"0.0" };
   const totalDays = Math.floor(diffMs / 86400000);
   const years = Math.floor(totalDays / 365);
   const months = Math.floor((totalDays % 365) / 30);
   const days = (totalDays % 365) % 30;
   const parts = [];
-  if(years > 0) parts.push(`${years}y`);
-  if(months > 0) parts.push(`${months}m`);
-  parts.push(`${days}d`);
-  return `Age: ${parts.join(" ")} (${totalDays.toLocaleString()}d)`;
+  if(years > 0) parts.push(`${years} year${years>1?"s":""}`);
+  if(months > 0) parts.push(`${months} month${months>1?"s":""}`);
+  if(days > 0 || !parts.length) parts.push(`${days} day${days>1?"s":""}`);
+  const longText = parts.length > 1 ? parts.slice(0,-1).join(", ") + " and " + parts[parts.length-1] : parts[0];
+  return {
+    short: `Age: ${years}y ${months}m ${days}d (${totalDays.toLocaleString()}d)`,
+    long: `Age: ${longText} old`,
+    yearsDecimal: (totalDays / 365.25).toFixed(1)
+  };
 }
 
 let toastTimer;
@@ -476,6 +485,13 @@ async function executeAudit(uid){
   }
 }
 
+function formatRankValue(val, fallbackTier){
+  if(!has(val)) return fallbackTier || "-";
+  const s = String(val).trim();
+  if(/^\d+$/.test(s) && has(fallbackTier) && !/^\d+$/.test(String(fallbackTier).trim())) return fallbackTier;
+  return s;
+}
+
 function renderFullProfile(data){
   const p = data.player || data;
   allFields = getAllFieldsMap(data, p);
@@ -487,9 +503,14 @@ function renderFullProfile(data){
   safeText("region-flag", p.region_flag || data.region_flag || "🌐");
   safeText("region-name", String(p.region_name || p.region || data.region_name || data.region || "GLOBAL").toUpperCase());
 
-  const primeLv = p.prime_level || data.prime_level || allFields.prime_level;
+  const rawPrime = p.prime_level ?? data.prime_level ?? allFields.prime_level ?? 0;
+  const primeLv = Math.max(0, Math.min(8, Number(rawPrime) || 0));
   const prime = $("prime-pill");
-  if(has(primeLv) && Number(primeLv) > 0){ prime.classList.remove("hidden"); safeText("prime-label", "Prime " + primeLv); } else prime.classList.add("hidden");
+  prime.classList.remove("hidden");
+  prime.classList.toggle("zero", primeLv === 0);
+  $("prime-icon").innerHTML = primeBadgeSvg(primeLv);
+  safeText("prime-label", "Prime " + primeLv);
+
   $("vbadge-pill").classList.toggle("hidden", !(p.celebrity_status || p.is_celebrity || data.celebrity_status));
 
   const valObj = data.valuation || p.valuation;
@@ -503,9 +524,10 @@ function renderFullProfile(data){
 
   const createdRaw = p.created_at || data.created_at || p.create_time || allFields.created_at || allFields.createTime;
   const loginRaw = p.last_login || data.last_login || allFields.last_login || allFields.lastLoginAt;
+  const ageInfo = formatAccountAge(createdRaw);
   safeText("player-created", formatDateTime(createdRaw));
   safeText("player-last-login", formatDateTime(loginRaw));
-  safeText("account-age-label", formatAccountAge(createdRaw) || "Live Player Report");
+  safeText("account-age-label", ageInfo.short || "Live Player Report");
 
   const likesVal = has(p.likes) ? p.likes : data.likes;
   const expVal = has(p.exp) ? p.exp : data.exp;
@@ -527,45 +549,44 @@ function renderFullProfile(data){
   safeText("banner-id-label", has(bannerId) ? bannerId : "-");
   const bannerBox = $("banner-box");
   bannerBox.querySelectorAll("img").forEach(el => el.remove());
+  const fb = bannerBox.querySelector(".banner-fallback");
+  if(fb) fb.style.display = "flex";
   const bannerUrl = ffItemImgUrl(bannerId);
   if(bannerUrl){
     const bImg = document.createElement("img");
     bImg.src = bannerUrl;
-    bImg.alt = "";
-    bImg.onerror = () => bImg.remove();
-    bannerBox.prepend(bImg);
+    bImg.alt = "Banner";
+    bImg.onload = () => { if(fb) fb.style.display = "none"; };
+    bImg.onerror = () => { bImg.remove(); if(fb) fb.style.display = "flex"; };
+    bannerBox.appendChild(bImg);
   }
 
   const br = p.battle_royale || data.battle_royale || {};
   const brPts = Number(br.points ?? p.br_rank_point ?? data.br_rank_point ?? 0);
-  safeText("br-tier-name", br.tier || p.br_rank || data.br_rank || "Unranked");
+  const brTier = br.tier || p.br_rank || data.br_rank || "Unranked";
+  safeText("br-tier-name", brTier);
   safeText("br-points", num(brPts) + " pts");
-  safeText("br-current-rank", br.current_rank || br.tier || "-");
-  safeText("br-max-rank", has(br.max_rank) ? br.max_rank : (has(p.br_max_rank) ? p.br_max_rank : "-"));
+  safeText("br-current-rank", formatRankValue(br.current_rank, brTier));
+  safeText("br-max-rank", formatRankValue(br.max_rank ?? p.br_max_rank, brTier));
   safeText("br-show-status", br.show_rank ? "Public" : "Private");
   const brProg = Math.min(100, Math.max(4, (brPts % 500) / 5));
   if($("br-prog")) $("br-prog").style.width = brProg + "%";
 
   const cs = p.clash_squad || data.clash_squad || {};
   const csPts = Number(cs.points ?? p.cs_points ?? data.cs_points ?? 0);
-  safeText("cs-tier-name", cs.tier || p.cs_rank || data.cs_rank || "Unranked");
+  const csTier = cs.tier || p.cs_rank || data.cs_rank || "Unranked";
+  safeText("cs-tier-name", csTier);
   safeText("cs-points", has(cs.points) ? num(cs.points) + " Stars" : "0 Stars");
-  safeText("cs-current-rank", cs.current_rank || cs.tier || "-");
-  safeText("cs-max-rank", has(cs.max_rank) ? cs.max_rank : (has(p.cs_max_rank) ? p.cs_max_rank : "-"));
+  safeText("cs-current-rank", formatRankValue(cs.current_rank, csTier));
+  safeText("cs-max-rank", formatRankValue(cs.max_rank ?? p.cs_max_rank, csTier));
   safeText("cs-peak-points", has(cs.peak_points) ? num(cs.peak_points) + " pts" : "-");
   safeText("cs-show-status", cs.show_rank ? "Public" : "Private");
   const csProg = Math.min(100, Math.max(4, (csPts % 50) * 2));
   if($("cs-prog")) $("cs-prog").style.width = csProg + "%";
 
-  const seasonVal = p.season_id ?? data.season_id;
   const accTypeVal = p.account_type ?? data.account_type;
-  const cr = p.credit_score || p.honor_score || data.credit_score || data.honor_score;
-  const relVer = p.release_version || data.release_version || p.most_recent_ob || data.most_recent_ob;
   const genVal = p.gender ?? data.gender;
-  safeText("meta-season-id", has(seasonVal) ? "Season #" + seasonVal : "-");
   safeText("meta-account-type", has(accTypeVal) ? "Type " + accTypeVal : "Standard");
-  safeText("meta-credit-score", has(cr) ? cr + " / 100" : "-");
-  safeText("meta-release-version", has(relVer) ? relVer : "-");
   safeText("meta-gender", genVal === 1 ? "Male" : genVal === 2 ? "Female" : (has(genVal) ? genVal : "-"));
   safeText("meta-language", has(p.language || data.language) ? (p.language || data.language) : "-");
   safeText("meta-mode-prefer", has(p.mode_prefer || data.mode_prefer) ? (p.mode_prefer || data.mode_prefer) : "-");
@@ -656,7 +677,7 @@ function renderLargeItemGrid(id, list, prefix){
       const sm = document.createElement("small");
       sm.textContent = prefix;
       const b = document.createElement("b");
-      b.textContent = KNOWN_ITEMS[key] || key;
+      b.textContent = key;
       card.appendChild(sm);
       card.appendChild(b);
       box.appendChild(card);
@@ -674,10 +695,20 @@ function renderSkillChips(id, list, prefix){
   if(Array.isArray(list) && list.length){
     list.forEach(x => {
       if(!has(x)) return;
-      const s = document.createElement("span");
-      s.className = "gchip";
-      s.textContent = `${prefix} ${String(x).trim()}`;
-      box.appendChild(s);
+      const key = String(x).trim();
+      const card = document.createElement("div");
+      card.className = "skill-card";
+      const u = ffItemImgUrl(key);
+      if(u){
+        const im = document.createElement("img");
+        im.src = u; im.alt = `${prefix} ${key}`;
+        im.onerror = () => im.remove();
+        card.appendChild(im);
+      }
+      const sp = document.createElement("span");
+      sp.textContent = `${prefix} ${key}`;
+      card.appendChild(sp);
+      box.appendChild(card);
     });
     if(!box.children.length){
       const s = document.createElement("span"); s.className = "empty"; s.textContent = "Nothing recorded"; box.appendChild(s);
@@ -712,73 +743,127 @@ window.downloadProfileCard = async () => {
   const csTier = $("cs-tier-name").textContent || "-";
   const csPts = $("cs-points").textContent || "-";
   const guild = $("guild-name").textContent || "-";
-  const ageTxt = $("account-age-label").textContent || "";
+  const bio = $("player-signature").textContent || "-";
+  const created = $("player-created").textContent || "-";
+  const lastLogin = $("player-last-login").textContent || "-";
+  const createdRaw = p.created_at || currentPlayerData?.created_at || p.create_time;
+  const ageInfo = formatAccountAge(createdRaw);
 
   const canvas = document.createElement("canvas");
   canvas.width = 960;
-  canvas.height = 560;
+  canvas.height = 1140;
   const ctx = canvas.getContext("2d");
 
-  const bgGrad = ctx.createLinearGradient(0, 0, 960, 560);
-  bgGrad.addColorStop(0, "#141418");
-  bgGrad.addColorStop(0.5, "#0b0b0d");
-  bgGrad.addColorStop(1, "#1b160c");
-  ctx.fillStyle = bgGrad;
-  ctx.fillRect(0, 0, 960, 560);
+  const bg = ctx.createLinearGradient(0, 0, 960, 1140);
+  bg.addColorStop(0, "#12110d");
+  bg.addColorStop(0.5, "#09090b");
+  bg.addColorStop(1, "#16130b");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 960, 1140);
 
-  ctx.strokeStyle = "rgba(255,213,107,0.55)";
-  ctx.lineWidth = 3;
-  drawRoundRect(ctx, 18, 18, 924, 524, 24);
+  ctx.strokeStyle = "rgba(255,213,107,0.75)";
+  ctx.lineWidth = 4;
+  drawRoundRect(ctx, 28, 28, 904, 1084, 34);
   ctx.stroke();
 
-  ctx.fillStyle = "#ffd56b";
-  ctx.font = "800 22px Manrope, sans-serif";
-  ctx.fillText("GRIN  •  FREE FIRE INSPECTOR", 46, 62);
-
-  ctx.fillStyle = "rgba(255,255,255,0.65)";
-  ctx.font = "600 17px JetBrains Mono, monospace";
-  ctx.fillText("UID: " + uid + "   |   REGION: " + reg, 46, 94);
-
-  // Avatar + Banner header
-  drawRoundRect(ctx, 46, 118, 112, 112, 18);
-  ctx.save(); ctx.clip();
-  ctx.fillStyle = "#1a1814"; ctx.fillRect(46, 118, 112, 112);
-  if(avImg) ctx.drawImage(avImg, 46, 118, 112, 112);
-  ctx.restore();
-  ctx.strokeStyle = "rgba(255,213,107,0.65)"; ctx.lineWidth = 2;
-  drawRoundRect(ctx, 46, 118, 112, 112, 18); ctx.stroke();
-
-  drawRoundRect(ctx, 174, 118, 740, 112, 18);
-  ctx.save(); ctx.clip();
-  ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(174, 118, 740, 112);
-  if(bannerImg){ ctx.globalAlpha = 0.25; ctx.drawImage(bannerImg, 174, 118, 740, 112); ctx.globalAlpha = 1; }
   ctx.fillStyle = "#ffffff";
-  ctx.font = "900 36px Manrope, sans-serif";
-  ctx.fillText(name.slice(0, 22), 200, 172);
+  ctx.font = "900 30px Manrope, sans-serif";
+  ctx.fillText("GRIN  •  FREE FIRE PROFILE", 68, 96);
+
+  drawRoundRect(ctx, 646, 62, 258, 52, 26);
+  ctx.fillStyle = "rgba(255,213,107,0.08)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,213,107,0.65)"; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = "#ffd56b";
-  ctx.font = "700 20px JetBrains Mono, monospace";
-  ctx.fillText(lvl + (ageTxt ? "   •   " + ageTxt : ""), 200, 208);
+  ctx.font = "700 22px JetBrains Mono, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText("UID " + uid, 775, 96);
+  ctx.textAlign = "left";
+
+  // Avatar box
+  drawRoundRect(ctx, 68, 162, 162, 162, 22);
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = "#191510"; ctx.fillRect(68, 162, 162, 162);
+  if(avImg) ctx.drawImage(avImg, 68, 162, 162, 162);
   ctx.restore();
+  ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 3;
+  drawRoundRect(ctx, 68, 162, 162, 162, 22); ctx.stroke();
 
-  const drawBox = (x, title, main, sub) => {
-    drawRoundRect(ctx, x, 260, 276, 132, 18);
-    ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = "#ffd56b"; ctx.font = "700 15px Manrope, sans-serif"; ctx.fillText(title, x+22, 294);
-    ctx.fillStyle = "#ffffff"; ctx.font = "800 25px Manrope, sans-serif"; ctx.fillText(String(main).slice(0, 16), x+22, 336);
-    ctx.fillStyle = "rgba(255,255,255,0.72)"; ctx.font = "600 16px JetBrains Mono, monospace"; ctx.fillText(String(sub).slice(0, 22), x+22, 370);
+  // Banner box with name/level/region
+  drawRoundRect(ctx, 252, 162, 434, 162, 22);
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = "#1b1d36"; ctx.fillRect(252, 162, 434, 162);
+  if(bannerImg){ ctx.drawImage(bannerImg, 252, 162, 434, 162); }
+  ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(252, 162, 434, 162);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "900 42px Manrope, sans-serif";
+  ctx.fillText(name.slice(0, 18), 282, 234);
+  ctx.fillStyle = "#ffd56b";
+  ctx.font = "800 24px JetBrains Mono, monospace";
+  ctx.fillText(`${lvl}  •  ${reg}`, 282, 286);
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
+  drawRoundRect(ctx, 252, 162, 434, 162, 22); ctx.stroke();
+
+  // Circular YEARS AGE badge
+  ctx.beginPath();
+  ctx.arc(806, 243, 76, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255,213,107,0.06)"; ctx.fill();
+  ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 3; ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffd56b";
+  ctx.font = "900 44px JetBrains Mono, monospace";
+  ctx.fillText(ageInfo.yearsDecimal || "0.0", 806, 246);
+  ctx.fillStyle = "rgba(255,255,255,0.72)";
+  ctx.font = "700 15px Manrope, sans-serif";
+  ctx.fillText("YEARS AGE", 806, 276);
+  ctx.textAlign = "left";
+
+  // Activity panel
+  drawRoundRect(ctx, 68, 368, 824, 210, 24);
+  ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 28px Manrope, sans-serif";
+  ctx.fillText("Account created: " + created, 106, 438);
+  ctx.fillText(ageInfo.long || "Age: -", 106, 494);
+  ctx.fillText("Last login: " + lastLogin, 106, 550);
+
+  // Bio panel
+  drawRoundRect(ctx, 68, 608, 824, 178, 24);
+  ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  ctx.font = "800 18px Manrope, sans-serif";
+  ctx.fillText("BIO", 106, 656);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "700 30px Manrope, sans-serif";
+  ctx.fillText(bio.slice(0, 46), 106, 718);
+
+  // BR & CS cards
+  const drawMode = (x, title, tier, pts) => {
+    drawRoundRect(ctx, x, 816, 398, 198, 24);
+    ctx.fillStyle = "rgba(255,213,107,0.04)"; ctx.fill();
+    ctx.strokeStyle = "rgba(255,213,107,0.35)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.72)";
+    ctx.font = "800 20px Manrope, sans-serif";
+    ctx.fillText(title, x+36, 868);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 44px Manrope, sans-serif";
+    ctx.fillText(tier.slice(0, 14), x+36, 932);
+    ctx.fillStyle = "rgba(255,255,255,0.78)";
+    ctx.font = "600 28px JetBrains Mono, monospace";
+    ctx.fillText(pts, x+36, 982);
   };
-  drawBox(46, "BATTLE ROYALE", brTier, brPts);
-  drawBox(342, "CLASH SQUAD", csTier, csPts);
-  drawBox(638, "LIKES & GUILD", likes + " Likes", guild);
+  drawMode(68, "BATTLE ROYALE", brTier, brPts);
+  drawMode(494, "CLASH SQUAD", csTier, csPts);
 
-  ctx.fillStyle = "rgba(255,255,255,0.6)";
-  ctx.font = "600 16px Manrope, sans-serif";
-  ctx.fillText("Created: " + $("player-created").textContent + "   •   Last Login: " + $("player-last-login").textContent, 46, 444);
-
-  ctx.fillStyle = "rgba(255,213,107,0.85)";
-  ctx.font = "700 16px JetBrains Mono, monospace";
-  ctx.fillText("Generated by Grin UID Checker • gruidchecker.vercel.app", 46, 502);
+  // Footer
+  ctx.fillStyle = "rgba(255,255,255,0.82)";
+  ctx.font = "700 23px Manrope, sans-serif";
+  ctx.fillText(`♥ Likes: ${likes}  •  Guild: ${guild}`, 68, 1054);
+  ctx.fillStyle = "rgba(255,255,255,0.62)";
+  ctx.font = "600 23px JetBrains Mono, monospace";
+  ctx.fillText("gruidchecker.vercel.app", 68, 1092);
 
   canvas.toBlob(blob => {
     if(!blob){ showToast("Could not generate card", true); return; }
