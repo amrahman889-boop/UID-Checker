@@ -74,19 +74,25 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .error p{color:var(--mut);font-size:.9rem;line-height:1.5}
 .results{display:flex;flex-direction:column;gap:16px;scroll-margin-top:96px}
 .profile{padding:22px;scroll-margin-top:96px;display:flex;flex-direction:column;gap:20px}
-.p-head-row{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.av-frame{width:76px;height:76px;border-radius:18px;border:1.5px solid rgba(255,213,107,.55);background:rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
-.av-frame img{width:100%;height:100%;object-fit:cover;display:block}
 .pinfo{min-width:0;flex:1}
-.lvl{display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px}
-.pname{font-size:2rem;font-weight:900;margin:10px 0;letter-spacing:-.5px;line-height:1.15;word-break:break-word}
-.pname.long{font-size:1.6rem}.pname.xlong{font-size:1.25rem}
+.mv-media-row{display:flex;align-items:stretch;gap:10px;margin-bottom:14px}
+.av-frame{width:84px;height:84px;border-radius:16px;border:1.5px solid rgba(255,213,107,.55);background:rgba(0,0,0,.45);display:grid;place-items:center;overflow:hidden;flex:none;position:relative}
+.av-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.mv-banner-frame{flex:1;min-width:0;height:84px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.45);overflow:hidden;display:grid;place-items:center}
+.mv-banner-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.mv-name-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
+.pname{font-size:1.85rem;font-weight:900;letter-spacing:-.5px;line-height:1.15;word-break:break-word;margin:0}
+.pname.long{font-size:1.5rem}.pname.xlong{font-size:1.2rem}
+.lvl{flex:none;display:inline-block;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-family:var(--mono);font-weight:800;font-size:.8rem;padding:6px 14px;border-radius:999px}
+.mv-meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:.84rem;color:var(--mut);margin-bottom:10px}
+.mv-meta-item{display:inline-flex;align-items:center;gap:6px}
+.mv-meta-item b{font-family:var(--mono);color:#fff;font-weight:700}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 .pill{font-size:.72rem;font-weight:700;letter-spacing:.8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px}
 .pill.prime{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.10);padding:4px 12px 4px 6px}
 .pill.prime.zero{color:var(--mut);border-color:var(--line);background:rgba(255,255,255,.06)}
 .pill.verified{color:#ffd56b;border:1px solid rgba(255,213,107,.65);background:rgba(255,213,107,.08)}
-.prime-badge-svg{width:28px;height:24px;display:block;flex:none}
+.prime-badge-svg{width:26px;height:22px;display:block;flex:none}
 .uid-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase}
 .uid-line b{font-family:var(--mono);color:#fff;font-size:1rem;letter-spacing:0}
 .mini-copy{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:16px}
@@ -132,7 +138,7 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 .item-card small{font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
 .skill-chips{display:flex;flex-wrap:wrap;gap:8px}
 .skill-card{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:8px 10px;display:inline-flex;align-items:center;gap:8px}
-.skill-card img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35);padding:2px}
+.skill-card img{width:36px;height:36px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35);padding:2px}
 .skill-card span{font-family:var(--mono);font-size:.74rem;font-weight:700;color:#fff}
 .gchip,.empty{font-family:var(--mono);font-size:.72rem;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);display:inline-flex;align-items:center;gap:6px}
 .empty{color:var(--dim);border-style:dashed}
@@ -200,21 +206,26 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 <section class="results hidden" id="results">
 <div class="profile glass">
   <div class="pinfo">
-    <div class="p-head-row">
+    <div class="mv-media-row">
       <div class="av-frame" id="avatar-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-      <div>
-        <span class="lvl" id="level-badge">LV. 0</span>
-        <div style="margin-top:6px;font-size:.76rem;color:#ffd56b;font-weight:700" id="account-age-label">Account Age: -</div>
-      </div>
+      <div class="mv-banner-frame" id="mv-banner-box"></div>
     </div>
-    <h2 class="pname" id="player-name">-</h2>
+    <div class="mv-name-row">
+      <h2 class="pname" id="player-name">-</h2>
+      <span class="lvl" id="level-badge">LV. 0</span>
+    </div>
+    <div class="mv-meta-line">
+      <span class="mv-meta-item">ID: <b id="player-uid">-</b></span>
+      <span class="mv-meta-item">♥ Likes: <b id="mv-likes">0</b></span>
+      <span class="mv-meta-item">Region: <span id="region-flag">🌐</span> <b id="region-name">GLOBAL</b></span>
+    </div>
     <div class="pills">
-      <span class="pill"><span id="region-flag">🌐</span> <span id="region-name">GLOBAL</span></span>
+      <span class="pill" id="account-age-pill">Account Age: -</span>
       <span class="pill prime" id="prime-pill"><span id="prime-icon"></span><span id="prime-label">Prime 0</span></span>
       <span class="pill verified hidden" id="vbadge-pill">Verified</span>
       <span class="pill hidden" id="valuation-pill"></span>
     </div>
-    <div class="uid-line">UID <b id="player-uid">-</b>
+    <div class="uid-line">
       <button class="mini-copy" onclick="copyUid()" aria-label="Copy UID" title="Copy UID"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
       <button class="mini-copy" onclick="sharePlayerLink()" aria-label="Share Link" title="Share Player Link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     </div>
@@ -320,6 +331,8 @@ main{max-width:1180px;margin:auto;padding:24px 16px 60px}
 <script>
 const API_BASE = "https://auraffxserverinfocheckerapi.onrender.com";
 const FF_ICON_CDN = "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG";
+const KNOWN_SKILLS = {};
+const KNOWN_ITEMS = {};
 let currentPlayerData = null, allFields = {};
 const $ = id => document.getElementById(id);
 const safeText = (id, t) => { const e = $(id); if (e) e.textContent = t; };
@@ -339,6 +352,16 @@ function primeBadgeSvg(lv){
   const wings = n >= 5 ? `<path d="M3 11L10 15L6 22L2 16Z" fill="#ff7a1a"/><path d="M33 11L26 15L30 22L34 16Z" fill="#ff7a1a"/>` : "";
   const crown = n >= 7 ? `<path d="M12 5L15 2L18 5L21 2L24 5" stroke="#fff3b0" stroke-width="1.6" stroke-linecap="round"/>` : "";
   return `<svg class="prime-badge-svg" viewBox="0 0 36 32" fill="none"><defs><linearGradient id="pg${n}" x1="0" y1="0" x2="36" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff0a8"/><stop offset="50%" stop-color="#ffaa2b"/><stop offset="100%" stop-color="#9e3b08"/></linearGradient></defs>${wings}${crown}<path d="M18 3L24.5 10.5L33 6.5L28.5 24.5L18 30.5L7.5 24.5L3 6.5L11.5 10.5L18 3Z" fill="url(#pg${n})" stroke="#ffe599" stroke-width="1.5"/><text x="18" y="21.5" text-anchor="middle" fill="#170b02" font-family="JetBrains Mono,monospace" font-weight="900" font-size="13">${n}</text></svg>`;
+}
+
+function extractPrimeLevel(data, p, map){
+  const keys = ["prime_level","primeLevel","prime","prime_lv","vip_level","diamond_level"];
+  for(const k of keys){
+    if(has(p[k])) return Math.max(0, Math.min(8, Number(p[k]) || 0));
+    if(has(data[k])) return Math.max(0, Math.min(8, Number(data[k]) || 0));
+    if(has(map[k])) return Math.max(0, Math.min(8, Number(map[k]) || 0));
+  }
+  return 0;
 }
 
 function loadImgCors(url){
@@ -404,7 +427,7 @@ function formatAccountAge(createdVal){
   if(days > 0 || !parts.length) parts.push(`${days} day${days>1?"s":""}`);
   const longText = parts.length > 1 ? parts.slice(0,-1).join(", ") + " and " + parts[parts.length-1] : parts[0];
   return {
-    short: `Age: ${years}y ${months}m ${days}d (${totalDays.toLocaleString()}d)`,
+    short: years >= 1 ? `${years} Year${years>1?"s":""} Old` : `${totalDays}d Old`,
     long: `Age: ${longText} old`,
     yearsDecimal: (totalDays / 365.25).toFixed(1)
   };
@@ -486,10 +509,9 @@ async function executeAudit(uid){
 }
 
 function formatRankValue(val, fallbackTier){
-  if(!has(val)) return fallbackTier || "-";
-  const s = String(val).trim();
-  if(/^\d+$/.test(s) && has(fallbackTier) && !/^\d+$/.test(String(fallbackTier).trim())) return fallbackTier;
-  return s;
+  if(has(fallbackTier) && !/^\d+$/.test(String(fallbackTier).trim())) return String(fallbackTier).trim();
+  if(!has(val)) return "-";
+  return String(val).trim();
 }
 
 function renderFullProfile(data){
@@ -503,8 +525,7 @@ function renderFullProfile(data){
   safeText("region-flag", p.region_flag || data.region_flag || "🌐");
   safeText("region-name", String(p.region_name || p.region || data.region_name || data.region || "GLOBAL").toUpperCase());
 
-  const rawPrime = p.prime_level ?? data.prime_level ?? allFields.prime_level ?? 0;
-  const primeLv = Math.max(0, Math.min(8, Number(rawPrime) || 0));
+  const primeLv = extractPrimeLevel(data, p, allFields);
   const prime = $("prime-pill");
   prime.classList.remove("hidden");
   prime.classList.toggle("zero", primeLv === 0);
@@ -527,11 +548,13 @@ function renderFullProfile(data){
   const ageInfo = formatAccountAge(createdRaw);
   safeText("player-created", formatDateTime(createdRaw));
   safeText("player-last-login", formatDateTime(loginRaw));
-  safeText("account-age-label", ageInfo.short || "Live Player Report");
+  safeText("account-age-pill", ageInfo.short || "Live Player Report");
 
   const likesVal = has(p.likes) ? p.likes : data.likes;
   const expVal = has(p.exp) ? p.exp : data.exp;
-  safeText("player-likes", has(likesVal) ? num(likesVal) : "0");
+  const likesText = has(likesVal) ? num(likesVal) : "0";
+  safeText("player-likes", likesText);
+  safeText("mv-likes", likesText);
   safeText("player-exp", has(expVal) ? num(expVal) : "0");
   safeText("player-signature", p.signature || data.signature || p.bio || "No signature set");
 
@@ -547,12 +570,20 @@ function renderFullProfile(data){
 
   const bannerId = eq.banner_id || p.banner_id || data.banner_id || "-";
   safeText("banner-id-label", has(bannerId) ? bannerId : "-");
+  const mvBanner = $("mv-banner-box");
+  mvBanner.innerHTML = "";
   const bannerBox = $("banner-box");
   bannerBox.querySelectorAll("img").forEach(el => el.remove());
   const fb = bannerBox.querySelector(".banner-fallback");
   if(fb) fb.style.display = "flex";
   const bannerUrl = ffItemImgUrl(bannerId);
   if(bannerUrl){
+    const mvImg = document.createElement("img");
+    mvImg.src = bannerUrl;
+    mvImg.alt = "Banner";
+    mvImg.onerror = () => mvImg.remove();
+    mvBanner.appendChild(mvImg);
+
     const bImg = document.createElement("img");
     bImg.src = bannerUrl;
     bImg.alt = "Banner";
@@ -677,7 +708,7 @@ function renderLargeItemGrid(id, list, prefix){
       const sm = document.createElement("small");
       sm.textContent = prefix;
       const b = document.createElement("b");
-      b.textContent = key;
+      b.textContent = KNOWN_ITEMS[key] || key;
       card.appendChild(sm);
       card.appendChild(b);
       box.appendChild(card);
@@ -706,7 +737,7 @@ function renderSkillChips(id, list, prefix){
         card.appendChild(im);
       }
       const sp = document.createElement("span");
-      sp.textContent = `${prefix} ${key}`;
+      sp.textContent = KNOWN_SKILLS[key] || `${prefix} ${key}`;
       card.appendChild(sp);
       box.appendChild(card);
     });
@@ -779,7 +810,6 @@ window.downloadProfileCard = async () => {
   ctx.fillText("UID " + uid, 775, 96);
   ctx.textAlign = "left";
 
-  // Avatar box
   drawRoundRect(ctx, 68, 162, 162, 162, 22);
   ctx.save(); ctx.clip();
   ctx.fillStyle = "#191510"; ctx.fillRect(68, 162, 162, 162);
@@ -788,7 +818,6 @@ window.downloadProfileCard = async () => {
   ctx.strokeStyle = "#ffd56b"; ctx.lineWidth = 3;
   drawRoundRect(ctx, 68, 162, 162, 162, 22); ctx.stroke();
 
-  // Banner box with name/level/region
   drawRoundRect(ctx, 252, 162, 434, 162, 22);
   ctx.save(); ctx.clip();
   ctx.fillStyle = "#1b1d36"; ctx.fillRect(252, 162, 434, 162);
@@ -804,7 +833,6 @@ window.downloadProfileCard = async () => {
   ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2;
   drawRoundRect(ctx, 252, 162, 434, 162, 22); ctx.stroke();
 
-  // Circular YEARS AGE badge
   ctx.beginPath();
   ctx.arc(806, 243, 76, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(255,213,107,0.06)"; ctx.fill();
@@ -818,7 +846,6 @@ window.downloadProfileCard = async () => {
   ctx.fillText("YEARS AGE", 806, 276);
   ctx.textAlign = "left";
 
-  // Activity panel
   drawRoundRect(ctx, 68, 368, 824, 210, 24);
   ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
   ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
@@ -828,7 +855,6 @@ window.downloadProfileCard = async () => {
   ctx.fillText(ageInfo.long || "Age: -", 106, 494);
   ctx.fillText("Last login: " + lastLogin, 106, 550);
 
-  // Bio panel
   drawRoundRect(ctx, 68, 608, 824, 178, 24);
   ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fill();
   ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 1.5; ctx.stroke();
@@ -839,7 +865,6 @@ window.downloadProfileCard = async () => {
   ctx.font = "700 30px Manrope, sans-serif";
   ctx.fillText(bio.slice(0, 46), 106, 718);
 
-  // BR & CS cards
   const drawMode = (x, title, tier, pts) => {
     drawRoundRect(ctx, x, 816, 398, 198, 24);
     ctx.fillStyle = "rgba(255,213,107,0.04)"; ctx.fill();
@@ -857,7 +882,6 @@ window.downloadProfileCard = async () => {
   drawMode(68, "BATTLE ROYALE", brTier, brPts);
   drawMode(494, "CLASH SQUAD", csTier, csPts);
 
-  // Footer
   ctx.fillStyle = "rgba(255,255,255,0.82)";
   ctx.font = "700 23px Manrope, sans-serif";
   ctx.fillText(`♥ Likes: ${likes}  •  Guild: ${guild}`, 68, 1054);
